@@ -119,7 +119,7 @@
     "format-bluetooth-muted": "v mute bt",
     "format-muted": "v mute",
     "tooltip-format": "{desc}\nГромкость: {volume}%",
-    "on-click": "kitty -T wiremix -e wiremix",
+    "on-click": "sh -c 'pkill -x wiremix || kitty --class retro-popup -T wiremix -e wiremix'",
     "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
     "scroll-step": 5
   },
@@ -168,7 +168,7 @@
     "tooltip-format-connected": "{device_enumerate}",
     "tooltip-format-enumerate-connected": "{device_alias}",
     "tooltip-format-enumerate-connected-battery": "{device_alias} ({device_battery_percentage}%)",
-    "on-click": "kitty -T bluetui -e bluetui",
+    "on-click": "sh -c 'pkill -x bluetui || kitty --class retro-popup -T bluetui -e bluetui'",
     "on-click-right": "sh -c 'bluetoothctl show | grep -q \"Powered: yes\" && bluetoothctl power off || bluetoothctl power on'"
   },
 

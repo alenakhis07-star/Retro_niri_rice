@@ -52,7 +52,7 @@ fi
 BK="$HOME/.cache/retro-niri-backup-$(date +%F-%H%M%S)"
 mkdir -p "$BK"
 echo "==> Резервная копия текущих конфигов: $BK"
-for d in niri waybar rofi dunst swaylock kitty fastfetch yazi nvim gtk-3.0 gtk-4.0 wireplumber; do
+for d in niri waybar rofi dunst swaylock kitty fastfetch yazi nvim gtk-3.0 gtk-4.0 wireplumber wiremix bluetui; do
   [ -e "$HOME/.config/$d" ] && cp -a "$HOME/.config/$d" "$BK/" || true
 done
 
@@ -61,8 +61,8 @@ mkdir -p "$HOME/.local/share/wallpapers/retro-niri"
 cp -a "$R/wallpapers/." "$HOME/.local/share/wallpapers/retro-niri/"
 echo "$HOME/.local/share/wallpapers/retro-niri/01-dither-city-dark.png" > "$HOME/.config/retro-wallpaper"
 
-echo "==> Конфиги niri, waybar, dunst, rofi, swaylock, fastfetch, yazi, gtk, wireplumber"
-for d in niri waybar rofi dunst swaylock fastfetch yazi gtk-3.0 gtk-4.0 wireplumber; do
+echo "==> Конфиги niri, waybar, dunst, rofi, swaylock, fastfetch, yazi, gtk, wireplumber, wiremix, bluetui"
+for d in niri waybar rofi dunst swaylock fastfetch yazi gtk-3.0 gtk-4.0 wireplumber wiremix bluetui; do
   mkdir -p "$HOME/.config/$d"
   cp -a "$R/config/$d/." "$HOME/.config/$d/"
 done

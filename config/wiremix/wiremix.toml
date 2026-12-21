@@ -1,0 +1,12 @@
+# Retro Minimal Dark — wiremix
+tab = "playback"
+tabs = ["playback", "output", "input", "configuration"]
+peaks = "mono"
+keybindings = [
+  { key = "Esc", action = "Exit" },
+]
+
+[names]
+stream = ["{node:node.name}: {node:media.name}"]
+endpoint = ["{node:node.nick}", "{node:node.description}"]
+device = ["{device:device.description}"]

@@ -13,6 +13,15 @@ window-rule {
     draw-border-with-background false
 }
 
+// выпадающие TUI-окна из Waybar (звук, Bluetooth) — компактный квадрат под баром справа
+window-rule {
+    match app-id="^retro-popup$"
+    open-floating true
+    default-column-width { fixed 620; }
+    default-window-height { fixed 540; }
+    default-floating-position x=10 y=8 relative-to="top-right"
+}
+
 // маленькие окна — плавающие
 window-rule {
     match app-id="org.kde.kcalc"
