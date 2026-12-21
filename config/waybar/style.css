@@ -76,10 +76,22 @@ tooltip label {
     font-weight: bold;
 }
 
+@keyframes urgent-blink {
+    from {
+        background-color: @red;
+        color: @bg;
+    }
+    to {
+        background-color: @bg2;
+        color: @red;
+    }
+}
+
 #workspaces button.urgent {
     background-color: @red;
     color: @bg;
     font-weight: bold;
+    animation: urgent-blink 1.4s ease-in-out infinite alternate;
 }
 
 #window {
@@ -218,6 +230,12 @@ window#waybar.empty #window {
 #clock {
     color: @hi;
     font-weight: bold;
+    padding: 0 10px;
+}
+
+#clock.date {
+    color: @fg;
+    font-weight: normal;
     border-left: 1px solid @line;
     padding: 0 10px;
 }

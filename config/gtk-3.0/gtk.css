@@ -1,0 +1,75 @@
+/* Retro Minimal Dark — GTK 3 */
+@define-color theme_bg_color #111214;
+@define-color theme_fg_color #dcd8cc;
+@define-color theme_base_color #111214;
+@define-color theme_text_color #dcd8cc;
+@define-color theme_selected_bg_color #d6d2c4;
+@define-color theme_selected_fg_color #111214;
+@define-color insensitive_bg_color #111214;
+@define-color insensitive_fg_color #7c7f87;
+@define-color insensitive_base_color #111214;
+@define-color theme_unfocused_bg_color #111214;
+@define-color theme_unfocused_fg_color #b5b2a6;
+@define-color theme_unfocused_base_color #111214;
+@define-color theme_unfocused_text_color #b5b2a6;
+@define-color theme_unfocused_selected_bg_color #3e414a;
+@define-color theme_unfocused_selected_fg_color #dcd8cc;
+@define-color borders #3e414a;
+@define-color unfocused_borders #32353c;
+@define-color warning_color #d4a24c;
+@define-color error_color #c94c5b;
+@define-color success_color #7fb883;
+
+* {
+  border-radius: 0px;
+}
+
+window,
+dialog,
+.background {
+  background-color: #111214;
+  color: #dcd8cc;
+}
+
+headerbar,
+.titlebar,
+menubar,
+toolbar,
+notebook > header,
+popover,
+menu {
+  background-color: #1a1c20;
+  color: #dcd8cc;
+  border-color: #3e414a;
+  box-shadow: none;
+}
+
+button,
+entry,
+combobox,
+spinbutton,
+scale trough {
+  background-color: #1a1c20;
+  color: #dcd8cc;
+  border-color: #3e414a;
+  box-shadow: none;
+}
+
+button:hover,
+menuitem:hover {
+  background-color: #25282e;
+  border-color: #8c8a82;
+}
+
+button:checked,
+button:active,
+treeview.view:selected,
+row:selected {
+  background-color: #d6d2c4;
+  color: #111214;
+}
+
+scale highlight,
+progressbar progress {
+  background-color: #d6d2c4;
+}

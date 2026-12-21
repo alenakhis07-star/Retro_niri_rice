@@ -45,14 +45,14 @@ if [ "${1:-}" = "--packages" ]; then
     kitty neovim yazi ffmpeg 7zip jq poppler fd ripgrep fzf zoxide imagemagick \
     python-nbformat jupyter-notebook \
     fastfetch btop playerctl brightnessctl grim slurp cliphist wl-clipboard \
-    xdg-desktop-portal-gnome pavucontrol libnotify terminus-font-ttf ttf-nerd-fonts-symbols \
+    xdg-desktop-portal-gnome wiremix bluetui libnotify terminus-font-ttf ttf-nerd-fonts-symbols \
     python-gobject
 fi
 
 BK="$HOME/.cache/retro-niri-backup-$(date +%F-%H%M%S)"
 mkdir -p "$BK"
 echo "==> Резервная копия текущих конфигов: $BK"
-for d in niri waybar rofi dunst swaylock kitty fastfetch yazi nvim; do
+for d in niri waybar rofi dunst swaylock kitty fastfetch yazi nvim gtk-3.0 gtk-4.0 wireplumber; do
   [ -e "$HOME/.config/$d" ] && cp -a "$HOME/.config/$d" "$BK/" || true
 done
 
@@ -61,8 +61,8 @@ mkdir -p "$HOME/.local/share/wallpapers/retro-niri"
 cp -a "$R/wallpapers/." "$HOME/.local/share/wallpapers/retro-niri/"
 echo "$HOME/.local/share/wallpapers/retro-niri/01-dither-city-dark.png" > "$HOME/.config/retro-wallpaper"
 
-echo "==> Конфиги niri, waybar, dunst, rofi, swaylock, fastfetch, yazi"
-for d in niri waybar rofi dunst swaylock fastfetch yazi; do
+echo "==> Конфиги niri, waybar, dunst, rofi, swaylock, fastfetch, yazi, gtk, wireplumber"
+for d in niri waybar rofi dunst swaylock fastfetch yazi gtk-3.0 gtk-4.0 wireplumber; do
   mkdir -p "$HOME/.config/$d"
   cp -a "$R/config/$d/." "$HOME/.config/$d/"
 done
@@ -128,7 +128,9 @@ printf '[D-BUS Service]\nName=org.freedesktop.FileManager1\nExec=%s/.local/bin/r
   > "$HOME/.local/share/dbus-1/services/org.freedesktop.FileManager1.service"
 update-desktop-database "$HOME/.local/share/applications" 2>/dev/null || true
 gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark' 2>/dev/null || true
+gsettings set org.gnome.desktop.interface gtk-theme 'Adwaita-dark' 2>/dev/null || true
 gsettings set org.gnome.desktop.interface icon-theme 'Retro98' 2>/dev/null || true
+gsettings set org.gnome.desktop.interface font-name 'Terminus (TTF) 12' 2>/dev/null || true
 
 # Если запущено внутри активной сессии niri — мягко перезапускаем бар и уведомления
 if [ -n "${NIRI_SOCKET:-}" ]; then
@@ -138,6 +140,8 @@ if [ -n "${NIRI_SOCKET:-}" ]; then
   pkill -x dunst 2>/dev/null || true
   nohup dunst >/dev/null 2>&1 &
   awww img "$(cat "$HOME/.config/retro-wallpaper")" --transition-type wipe --transition-duration 0.4 2>/dev/null || true
+  wpctl clear-default 2>/dev/null || true
+  systemctl --user restart wireplumber 2>/dev/null || true
 fi
 
 echo

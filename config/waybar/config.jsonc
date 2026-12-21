@@ -14,7 +14,9 @@
     "niri/window",
     "mpris"
   ],
-  "modules-center": [],
+  "modules-center": [
+    "clock"
+  ],
   "modules-right": [
     "idle_inhibitor",
     "custom/dnd",
@@ -28,7 +30,7 @@
     "network",
     "bluetooth",
     "niri/language",
-    "clock",
+    "clock#date",
     "tray",
     "custom/power"
   ],
@@ -113,8 +115,11 @@
 
   "pulseaudio": {
     "format": "v {volume}%",
+    "format-bluetooth": "v {volume}% bt",
+    "format-bluetooth-muted": "v mute bt",
     "format-muted": "v mute",
-    "on-click": "pavucontrol",
+    "tooltip-format": "{desc}\nГромкость: {volume}%",
+    "on-click": "kitty -T wiremix -e wiremix",
     "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
     "scroll-step": 5
   },
@@ -162,7 +167,8 @@
     "tooltip-format": "{controller_alias}: {status}",
     "tooltip-format-connected": "{device_enumerate}",
     "tooltip-format-enumerate-connected": "{device_alias}",
-    "on-click": "kcmshell6 kcm_bluetooth",
+    "tooltip-format-enumerate-connected-battery": "{device_alias} ({device_battery_percentage}%)",
+    "on-click": "kitty -T bluetui -e bluetui",
     "on-click-right": "sh -c 'bluetoothctl show | grep -q \"Powered: yes\" && bluetoothctl power off || bluetoothctl power on'"
   },
 
@@ -174,7 +180,13 @@
   },
 
   "clock": {
-    "format": "{:%d.%m.%Y %H:%M}",
+    "format": "{:%H:%M}",
+    "locale": "ru_RU.UTF-8",
+    "tooltip-format": "{:%A, %d %B %Y}"
+  },
+
+  "clock#date": {
+    "format": "{:%d.%m.%Y}",
     "locale": "ru_RU.UTF-8",
     "tooltip-format": "<tt>{calendar}</tt>",
     "calendar": {

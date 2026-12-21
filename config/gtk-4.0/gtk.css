@@ -1,0 +1,34 @@
+/* Retro Minimal Dark — GTK 4 / libadwaita */
+@define-color window_bg_color #111214;
+@define-color window_fg_color #dcd8cc;
+@define-color view_bg_color #111214;
+@define-color view_fg_color #dcd8cc;
+@define-color headerbar_bg_color #1a1c20;
+@define-color headerbar_fg_color #dcd8cc;
+@define-color headerbar_border_color #3e414a;
+@define-color headerbar_backdrop_color #111214;
+@define-color card_bg_color #1a1c20;
+@define-color card_fg_color #dcd8cc;
+@define-color dialog_bg_color #111214;
+@define-color dialog_fg_color #dcd8cc;
+@define-color popover_bg_color #1a1c20;
+@define-color popover_fg_color #dcd8cc;
+@define-color sidebar_bg_color #111214;
+@define-color sidebar_fg_color #dcd8cc;
+@define-color sidebar_backdrop_color #111214;
+@define-color accent_bg_color #d6d2c4;
+@define-color accent_fg_color #111214;
+@define-color accent_color #d6d2c4;
+@define-color destructive_bg_color #c94c5b;
+@define-color destructive_fg_color #111214;
+@define-color destructive_color #c94c5b;
+@define-color warning_bg_color #d4a24c;
+@define-color warning_fg_color #111214;
+@define-color warning_color #d4a24c;
+@define-color success_bg_color #7fb883;
+@define-color success_fg_color #111214;
+@define-color success_color #7fb883;
+
+* {
+  border-radius: 0px;
+}
