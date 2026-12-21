@@ -1,5 +1,5 @@
 import QtQuick 2.15
-import QtQuick.Controls 2.15
+import QtQuick.Controls 2.15 as QQC2
 import QtQuick.Layouts 1.15
 import SddmComponents 2.0
 
@@ -327,7 +327,7 @@ Rectangle {
                         Layout.preferredWidth: 78
                     }
 
-                    TextField {
+                    QQC2.TextField {
                         id: userInput
                         Layout.fillWidth: true
                         Layout.preferredHeight: 30
@@ -364,7 +364,7 @@ Rectangle {
                         Layout.preferredWidth: 78
                     }
 
-                    TextField {
+                    QQC2.TextField {
                         id: passInput
                         Layout.fillWidth: true
                         Layout.preferredHeight: 30
@@ -466,7 +466,7 @@ Rectangle {
                 }
 
                 // Выбор сеанса (все установленные DE/WM из sessionModel)
-                ComboBox {
+                QQC2.ComboBox {
                     id: sessionBox
                     Layout.fillWidth: true
                     Layout.preferredHeight: 30
@@ -504,26 +504,27 @@ Rectangle {
                         radius: 0
                     }
 
-                    delegate: ItemDelegate {
+                    delegate: QQC2.ItemDelegate {
+                        id: sessionItem
                         width: sessionBox.popup.width
                         height: 28
                         highlighted: sessionBox.highlightedIndex === index
                         contentItem: Text {
                             text: model.name
-                            color: highlighted ? cBg : cFg
+                            color: sessionItem.highlighted ? cBg : cFg
                             font.family: fontFam
                             font.pixelSize: fontSz - 1
-                            font.bold: highlighted
+                            font.bold: sessionItem.highlighted
                             verticalAlignment: Text.AlignVCenter
                             elide: Text.ElideRight
                         }
                         background: Rectangle {
-                            color: highlighted ? cHi : cBg
+                            color: sessionItem.highlighted ? cHi : cBg
                             radius: 0
                         }
                     }
 
-                    popup: Popup {
+                    popup: QQC2.Popup {
                         y: sessionBox.height + 2
                         width: Math.max(sessionBox.width, 200)
                         implicitHeight: contentItem.implicitHeight + 4
