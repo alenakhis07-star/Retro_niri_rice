@@ -7,9 +7,14 @@ configuration {
     display-run: "$ ";
     drun-display-format: "{name}";
     terminal: "kitty";
-    sort: true;
-    sorting-method: "fzf";
+
+    /* Сортировка по частоте использования (history/frecency) и на пустом вводе, и при поиске */
+    disable-history: false;
+    max-history-size: 50;
+    sort: false;
+    matching: "fuzzy";
+    drun-match-fields: "name,generic,exec,keywords";
     drun-use-desktop-cache: true;
-    drun-reload-desktop-cache: true;
+    drun-reload-desktop-cache: false;
 }
 @theme "retro"
