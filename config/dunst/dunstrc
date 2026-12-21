@@ -10,7 +10,7 @@
     padding = 10
     horizontal_padding = 14
     frame_width = 1
-    frame_color = "#d6d2c4"
+    frame_color = "#8c8a82"
     corner_radius = 0
     separator_height = 1
     separator_color = "#3e414a"
@@ -26,7 +26,7 @@
     min_icon_size = 24
     max_icon_size = 40
     progress_bar = true
-    progress_bar_height = 8
+    progress_bar_height = 6
     progress_bar_frame_width = 1
     progress_bar_min_width = 220
     progress_bar_max_width = 360
@@ -45,7 +45,7 @@
 [urgency_normal]
     background = "#111214"
     foreground = "#dcd8cc"
-    frame_color = "#d6d2c4"
+    frame_color = "#8c8a82"
     timeout = 4
 
 [urgency_critical]

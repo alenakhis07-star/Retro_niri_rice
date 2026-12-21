@@ -15,15 +15,14 @@ window {
     width: 540px;
     background-color: @bg;
     border: 1px;
-    border-color: @hi;
+    border-color: #8c8a82;
     border-radius: 0px;
-    padding: 2px;
+    padding: 0px;
 }
 
 mainbox {
     background-color: @bg;
-    border: 1px;
-    border-color: @line;
+    border: 0px;
     padding: 10px;
     spacing: 8px;
 }

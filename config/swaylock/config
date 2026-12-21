@@ -10,7 +10,7 @@ font=Terminus (TTF)
 font-size=28
 indicator
 indicator-radius=110
-indicator-thickness=4
+indicator-thickness=2
 ignore-empty-password
 show-failed-attempts
 show-keyboard-layout

@@ -15,17 +15,17 @@ layout {
     }
 
     border {
-        active-color   "#d6d2c4"
-        inactive-color "#32353c"
+        active-color   "#9e9b91"
+        inactive-color "#282b31"
         urgent-color   "#c94c5b"
     }
 
     insert-hint {
-        color "#d6d2c455"
+        color "#d6d2c444"
     }
 
     shadow {
-        color "#050507e0"
+        color "#05050799"
     }
 }
 

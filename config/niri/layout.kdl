@@ -50,12 +50,12 @@ layout {
         position "left"
     }
 
-    // Жёсткая ретро-тень без размытия (стиль X11 / Plan 9 / Blackbox)
+    // Лёгкая тонкая ретро-тень без размытия
     shadow {
         on
         softness 0
         spread 0
-        offset x=4 y=4
+        offset x=2 y=2
     }
 }
 
