@@ -25,7 +25,13 @@
     { "type": "os", "key": "os  ", "format": "{2}" },
     { "type": "kernel", "key": "kern", "format": "{2}" },
     { "type": "uptime", "key": "up  " },
+    { "type": "packages", "key": "pkg " },
+    { "type": "shell", "key": "sh  ", "format": "{1}" },
     { "type": "wm", "key": "wm  ", "format": "{1}" },
-    { "type": "memory", "key": "mem ", "format": "{1} / {2}" }
+    { "type": "terminal", "key": "term", "format": "{1}" },
+    { "type": "cpu", "key": "cpu ", "format": "{1}" },
+    { "type": "memory", "key": "mem ", "format": "{1} / {2}" },
+    { "type": "disk", "key": "disk", "folders": "/", "format": "{1} / {2}" },
+    { "type": "battery", "key": "bat ", "format": "{4} ({5})" }
   ]
 }
