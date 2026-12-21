@@ -8,6 +8,8 @@
 ![Лаунчер Rofi и раскладка RU](docs/02-tiled-launcher-ru.png)
 ![Буфер обмена](docs/03-clipboard-meadow.png)
 ![Меню сеанса и CRT-teal обои](docs/04-power-crt-teal.png)
+![Neovim и Yazi](docs/05-nvim-and-yazi.png)
+![Экран входа SDDM](docs/06-sddm-login.png)
 
 ## Что входит
 
@@ -17,6 +19,9 @@
 - **Уведомления — dunst** (`config/dunst/dunstrc`): строгие `0px` карточки с тонкой `1px` рамкой, шрифт `Terminus (TTF)`, прямоугольный прогресс-бар OSD громкости/яркости (`retro-osd`), режим «Не беспокоить» в Waybar (`retro-dnd`).
 - **Буфер обмена — cliphist + rofi** (`bin/retro-clipboard`): `Super+V` открывает историю в ретро-окне с двойной рамкой, `Super+Shift+V` очищает историю и шлёт уведомление.
 - **Терминал — kitty + fastfetch** (`config/kitty/kitty-retro.conf`, `config/fastfetch/`): сплошной тёмный фон `#111214`, `Terminus (TTF)` + ровный моноширинный Брайль (`JetBrainsMono Nerd Font Mono`), классический блочный курсор, короткий `fastfetch` с Braille-котёнком.
+- **Neovim (LazyVim)** (`config/nvim/`): вся IDE-начинка из прошлой сборки (`clangd`, `pyright`, `ruff`, `bashls`, `cmake-tools`, `<Space>r`, `<Space>m`, русская раскладка), перекрашенная в тёмный ретро-монохром с острыми `single`-рамками и плоским `lualine`.
+- **Файловый менеджер — yazi** (`config/yazi/`, `Super+E`): заменяет Nautilus; строгий `plain`-стиль с инверсией выделения, интеграция с `nvim` и `org.freedesktop.FileManager1` («показать в папке»).
+- **Экран входа — SDDM** (`sddm/retro-minimal-dark/`): лёгкая Qt6 QML-тема с дизер-фоном, верхней ретро-полосой статуса, датой через точку, индикатором раскладки и классическим окном входа `OK / Clear / niri`.
 - **Ограничение заряда батареи до 40%** (`scripts/battery-limit.sh`): загружает `msi-ec`, ставит `charge_control_end_threshold=40` и включает systemd-сервис для автоприменения при старте и после сна.
 - **Лаунчер, меню сеанса и блокировка** (`config/rofi/`, `config/swaylock/`, `bin/retro-power`, `bin/retro-lock`): единый строгий стиль, автоматическое переключение на `EN` перед блокировкой.
 - **Обои** (`wallpapers/`, `Super+W` для переключения):
@@ -30,8 +35,9 @@
 ```bash
 git clone git@github.com:alenakhis07-star/Retro_niri_rice.git
 cd Retro_niri_rice
-./install.sh                 # только конфиги, скрипты и обои (без sudo)
-./install.sh --packages      # если нужно доставить пакеты через pacman
+./install.sh                 # пользовательские конфиги (niri, nvim, yazi, скрипты, обои — без sudo)
+./install.sh --packages      # поставить недостающие пакеты (включая yazi) через pacman
+./install.sh --sddm          # установить тему экрана входа SDDM (нужен sudo)
 ./install.sh --battery-limit # ограничить заряд батареи ноутбука до 40% (нужен sudo)
 ```
 
@@ -41,7 +47,7 @@ cd Retro_niri_rice
 
 | Клавиши | Действие |
 |---|---|
-| `Super+Enter` / `E` / `B` / `D` | kitty / файлы / Firefox / запуск программ (`rofi`) |
+| `Super+Enter` / `E` / `B` / `D` | kitty / yazi (файлы) / Firefox / запуск программ (`rofi`) |
 | `Super+V` / `Super+Shift+V` | история буфера обмена / очистить буфер |
 | `Super+Space` | смена раскладки `EN` / `RU` |
 | `Super+W` | переключить ретро-обои |

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Yazi
+GenericName=Файловый менеджер
+Comment=Терминальный файловый менеджер Yazi в kitty
+Exec=kitty --class yazi -T yazi -e yazi %f
+Icon=system-file-manager
+Terminal=false
+Categories=System;FileManager;Utility;
+MimeType=inode/directory;
+StartupWMClass=yazi

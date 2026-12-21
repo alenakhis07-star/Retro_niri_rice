@@ -1,4 +1,51 @@
 #!/usr/bin/env bash
-# org.freedesktop.FileManager1 («показать в папке»): в niri — Nautilus, в KDE — Dolphin
-if [ "${XDG_CURRENT_DESKTOP:-}" = "niri" ]; then exec /usr/bin/nautilus --gapplication-service; fi
+# org.freedesktop.FileManager1 («показать в папке»): в niri — yazi (в kitty), в KDE — Dolphin
+if [ "${XDG_CURRENT_DESKTOP:-}" = "niri" ] || [ -n "${NIRI_SOCKET:-}" ]; then
+  exec python3 - <<'PY'
+import os, subprocess, urllib.parse
+from gi.repository import Gio, GLib
+
+IFACE_XML = """
+<node>
+  <interface name="org.freedesktop.FileManager1">
+    <method name="ShowFolders">
+      <arg type="as" name="URIs" direction="in"/>
+      <arg type="s" name="StartupId" direction="in"/>
+    </method>
+    <method name="ShowItems">
+      <arg type="as" name="URIs" direction="in"/>
+      <arg type="s" name="StartupId" direction="in"/>
+    </method>
+    <method name="ShowItemProperties">
+      <arg type="as" name="URIs" direction="in"/>
+      <arg type="s" name="StartupId" direction="in"/>
+    </method>
+  </interface>
+</node>
+"""
+
+def uri_to_path(uri):
+    if uri.startswith("file://"):
+        return urllib.parse.unquote(urllib.parse.urlparse(uri).path)
+    return uri
+
+def open_yazi(uris):
+    target = uri_to_path(uris[0]) if uris else os.path.expanduser("~")
+    if not os.path.exists(target):
+        target = os.path.expanduser("~")
+    subprocess.Popen(["kitty", "--class", "yazi", "-T", "yazi", "-e", "yazi", target])
+
+def on_method_call(conn, sender, obj_path, iface_name, method_name, params, invocation):
+    uris, _ = params.unpack()
+    open_yazi(uris)
+    invocation.return_value(None)
+
+def on_bus_acquired(conn, name):
+    node_info = Gio.DBusNodeInfo.new_for_xml(IFACE_XML)
+    conn.register_object("/org/freedesktop/FileManager1", node_info.interfaces[0], on_method_call, None, None)
+
+Gio.bus_own_name(Gio.BusType.SESSION, "org.freedesktop.FileManager1", Gio.BusNameOwnerFlags.NONE, on_bus_acquired, None, None)
+GLib.MainLoop().run()
+PY
+fi
 exec /usr/bin/dolphin --daemon

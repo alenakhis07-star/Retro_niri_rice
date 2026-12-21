@@ -1,0 +1,12 @@
+[SddmGreeterTheme]
+Name=Retro Minimal Dark
+Description=Dark retro minimalist SDDM theme matching Retro_niri_rice
+Author=Retro_niri_rice
+License=MIT
+Type=sddm-theme
+Version=1.0
+ConfigFile=theme.conf
+MainScript=Main.qml
+Theme-Id=retro-minimal-dark
+Theme-API=2.0
+QtVersion=6

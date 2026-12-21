@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
-# Retro Minimal Dark — установщик оформления для niri.
-#   ./install.sh                — установить конфиги, скрипты и обои (без sudo)
-#   ./install.sh --packages     — дополнительно поставить недостающие пакеты через pacman (нужен sudo)
+# Retro Minimal Dark — установщик оформления для niri, nvim, yazi и SDDM.
+#   ./install.sh                 — установить пользовательские конфиги, nvim, yazi, скрипты и обои (без sudo)
+#   ./install.sh --packages      — дополнительно поставить недостающие пакеты (включая yazi) через pacman (нужен sudo)
+#   ./install.sh --sddm          — установить ретро-тему экрана входа SDDM (нужен sudo)
 #   ./install.sh --battery-limit — ограничить заряд батареи ноутбука до 40% (нужен sudo)
 set -euo pipefail
 R="$(cd "$(dirname "$0")" && pwd)"
@@ -11,18 +12,46 @@ if [ "${1:-}" = "--battery-limit" ]; then
   exec sudo bash "$R/scripts/battery-limit.sh" "${2:-40}"
 fi
 
+if [ "${1:-}" = "--sddm" ]; then
+  echo "==> Установка темы экрана входа SDDM: retro-minimal-dark"
+  sudo pacman -S --needed sddm qt6-svg terminus-font-ttf
+  sudo rm -rf /usr/share/sddm/themes/retro-minimal-dark
+  sudo cp -a "$R/sddm/retro-minimal-dark" /usr/share/sddm/themes/retro-minimal-dark
+  sudo mkdir -p /etc/sddm.conf.d
+  sudo rm -f /etc/sddm.conf.d/10-pinky.conf
+  sudo tee /etc/sddm.conf.d/10-retro.conf >/dev/null <<'EOF'
+[General]
+DisplayServer=wayland
+GreeterEnvironment=QT_WAYLAND_SHELL_INTEGRATION=layer-shell
+InputMethod=
+
+[Wayland]
+CompositorCommand=kwin_wayland --drm --no-lockscreen --no-global-shortcuts --locale1
+
+[Theme]
+Current=retro-minimal-dark
+CursorTheme=Bibata-Original-Classic
+CursorSize=24
+EOF
+  sudo systemctl enable sddm.service
+  echo "Готово! Тема SDDM retro-minimal-dark установлена."
+  exit 0
+fi
+
 if [ "${1:-}" = "--packages" ]; then
-  echo "==> Установка пакетов для niri и ретро-шрифта Terminus"
+  echo "==> Установка пакетов для niri, yazi, nvim и ретро-шрифта Terminus"
   sudo pacman -S --needed \
     niri xwayland-satellite waybar rofi dunst swaylock-effects swayidle awww \
-    kitty fastfetch btop playerctl brightnessctl grim slurp cliphist wl-clipboard \
-    xdg-desktop-portal-gnome pavucontrol libnotify terminus-font-ttf ttf-nerd-fonts-symbols
+    kitty neovim yazi ffmpeg 7zip jq poppler fd ripgrep fzf zoxide imagemagick \
+    fastfetch btop playerctl brightnessctl grim slurp cliphist wl-clipboard \
+    xdg-desktop-portal-gnome pavucontrol libnotify terminus-font-ttf ttf-nerd-fonts-symbols \
+    python-gobject
 fi
 
 BK="$HOME/.cache/retro-niri-backup-$(date +%F-%H%M%S)"
 mkdir -p "$BK"
 echo "==> Резервная копия текущих конфигов: $BK"
-for d in niri waybar rofi dunst swaylock kitty fastfetch; do
+for d in niri waybar rofi dunst swaylock kitty fastfetch yazi nvim; do
   [ -e "$HOME/.config/$d" ] && cp -a "$HOME/.config/$d" "$BK/" || true
 done
 
@@ -31,12 +60,17 @@ mkdir -p "$HOME/.local/share/wallpapers/retro-niri"
 cp -a "$R/wallpapers/." "$HOME/.local/share/wallpapers/retro-niri/"
 echo "$HOME/.local/share/wallpapers/retro-niri/01-dither-city-dark.png" > "$HOME/.config/retro-wallpaper"
 
-echo "==> Конфиги niri, waybar, dunst, rofi, swaylock, fastfetch"
-for d in niri waybar rofi dunst swaylock fastfetch; do
+echo "==> Конфиги niri, waybar, dunst, rofi, swaylock, fastfetch, yazi"
+for d in niri waybar rofi dunst swaylock fastfetch yazi; do
   mkdir -p "$HOME/.config/$d"
   cp -a "$R/config/$d/." "$HOME/.config/$d/"
 done
 sed -i "s#@HOME@#$HOME#g" "$HOME/.config/swaylock/config"
+
+echo "==> Neovim (LazyVim в стиле Retro Minimal Dark)"
+rm -rf "$HOME/.config/nvim"
+mkdir -p "$HOME/.config/nvim"
+cp -a "$R/config/nvim/." "$HOME/.config/nvim/"
 
 mkdir -p "$HOME/.config/xdg-desktop-portal"
 cp "$R/config/xdg-desktop-portal/niri-portals.conf" "$HOME/.config/xdg-desktop-portal/"
@@ -45,7 +79,6 @@ echo "==> Терминал kitty (kitty-retro.conf)"
 mkdir -p "$HOME/.config/kitty"
 cp "$R/config/kitty/kitty-retro.conf" "$HOME/.config/kitty/kitty-retro.conf"
 touch "$HOME/.config/kitty/kitty.conf"
-# Убираем прошлую тему pinky, если была подключена, и подключаем retro
 sed -i '/^include kitty-pinky\.conf$/d' "$HOME/.config/kitty/kitty.conf"
 grep -q '^include kitty-retro\.conf$' "$HOME/.config/kitty/kitty.conf" || printf '\ninclude kitty-retro.conf\n' >> "$HOME/.config/kitty/kitty.conf"
 
@@ -60,10 +93,13 @@ rm -rf "$HOME/.local/share/icons/Retro98"
 cp -a "$R/icons/Retro98" "$HOME/.local/share/icons/Retro98"
 gtk-update-icon-cache -f "$HOME/.local/share/icons/Retro98" 2>/dev/null || true
 
-echo "==> D-Bus FileManager1, тёмная схема GTK и ретро-иконки Retro98"
-mkdir -p "$HOME/.local/share/dbus-1/services"
+echo "==> Файловый менеджер yazi по умолчанию в niri, D-Bus FileManager1 и тёмная схема GTK"
+mkdir -p "$HOME/.local/share/applications" "$HOME/.local/share/dbus-1/services"
+cp "$R/config/applications/yazi-kitty.desktop" "$HOME/.local/share/applications/"
+printf '[Default Applications]\ninode/directory=yazi-kitty.desktop\n' > "$HOME/.config/niri-mimeapps.list"
 printf '[D-BUS Service]\nName=org.freedesktop.FileManager1\nExec=%s/.local/bin/retro-filemanager1\n' "$HOME" \
   > "$HOME/.local/share/dbus-1/services/org.freedesktop.FileManager1.service"
+update-desktop-database "$HOME/.local/share/applications" 2>/dev/null || true
 gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark' 2>/dev/null || true
 gsettings set org.gnome.desktop.interface icon-theme 'Retro98' 2>/dev/null || true
 
@@ -78,5 +114,7 @@ if [ -n "${NIRI_SOCKET:-}" ]; then
 fi
 
 echo
-echo "Готово! Retro Minimal Dark для niri установлен."
+echo "Готово! Retro Minimal Dark (niri + nvim + yazi) установлен."
+echo "Для темы экрана входа SDDM:  ./install.sh --sddm"
+echo "Для лимита батареи 40%:      ./install.sh --battery-limit"
 echo "Резервная копия прошлых настроек: $BK"
