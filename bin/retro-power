@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Super+P / Ctrl+Alt+Del / кнопка [x] в баре: ретро-меню сеанса
+lock="lock      Заблокировать"
+sleep_="suspend   Сон"
+logout="logout    Выйти из niri"
+reboot="reboot    Перезагрузка"
+off="poweroff  Выключить"
+
+choice=$(printf '%s\n' "$lock" "$sleep_" "$logout" "$reboot" "$off" | \
+  rofi -dmenu -i -p "<- session " \
+    -theme-str 'window { width: 340px; } listview { lines: 5; } element-icon { enabled: false; }') || exit 0
+
+case "$choice" in
+  "$lock")   ~/.local/bin/retro-lock ;;
+  "$sleep_") ~/.local/bin/retro-lock & sleep 1; systemctl suspend ;;
+  "$logout") niri msg action quit --skip-confirmation ;;
+  "$reboot") systemctl reboot ;;
+  "$off")    systemctl poweroff ;;
+esac

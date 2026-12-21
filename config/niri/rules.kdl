@@ -1,0 +1,62 @@
+// Alt+Tab — по всем окнам на всех рабочих столах
+recent-windows {
+    binds {
+        Alt+Tab         { next-window scope="all"; }
+        Alt+Shift+Tab   { previous-window scope="all"; }
+    }
+}
+
+// Строгие острые углы 0px (ретро-минимализм, без скруглений и мыла)
+window-rule {
+    geometry-corner-radius 0
+    clip-to-geometry true
+    draw-border-with-background false
+}
+
+// маленькие окна — плавающие
+window-rule {
+    match app-id="org.kde.kcalc"
+    match app-id="pavucontrol"
+    match app-id="org.pulseaudio.pavucontrol"
+    match app-id="org.kde.polkit-kde-authentication-agent-1"
+    match app-id="nm-connection-editor"
+    match title="^Picture-in-Picture$"
+    match title="^Картинка в картинке$"
+    open-floating true
+}
+
+window-rule {
+    match app-id="xdg-desktop-portal-gtk"
+    match app-id="org.freedesktop.impl.portal.desktop.kde"
+    default-column-width { fixed 1000; }
+    default-window-height { fixed 700; }
+    open-floating true
+}
+
+// Steam: главное окно — развёрнуто, остальные (друзья, настройки, диалоги) — плавающие
+window-rule {
+    match app-id="^[Ss]team$" title="^Steam$"
+    open-maximized true
+}
+window-rule {
+    match app-id="^[Ss]team$"
+    exclude title="^Steam$"
+    open-floating true
+}
+// всплывающие уведомления Steam — в правом нижнем углу, без перехвата фокуса
+window-rule {
+    match app-id="^[Ss]team$" title=r#"^notificationtoasts_\d+_desktop$"#
+    open-floating true
+    open-focused false
+    default-floating-position x=12 y=12 relative-to="bottom-right"
+}
+
+// на случай если rofi запускается как XWayland-окно
+window-rule {
+    match app-id="^[Rr]ofi$"
+    open-floating true
+    geometry-corner-radius 0
+    draw-border-with-background false
+    border { off; }
+    shadow { off; }
+}

@@ -1,0 +1,36 @@
+# Retro Minimal Dark — swaylock-effects (Super+L)
+image=@HOME@/.local/share/wallpapers/retro-niri/01-dither-city-dark.png
+scaling=fill
+effect-vignette=0.35:0.85
+fade-in=0.15
+clock
+timestr=%H:%M:%S
+datestr=%Y-%m-%d
+font=Terminus (TTF)
+font-size=28
+indicator
+indicator-radius=110
+indicator-thickness=4
+ignore-empty-password
+show-failed-attempts
+inside-color=111214ee
+inside-clear-color=111214ee
+inside-ver-color=1a1c20ee
+inside-wrong-color=1b1114ee
+ring-color=d6d2c4
+ring-clear-color=7fb883
+ring-ver-color=d4a24c
+ring-wrong-color=c94c5b
+key-hl-color=5ea8a7
+bs-hl-color=c94c5b
+line-color=3e414a
+line-clear-color=3e414a
+line-ver-color=3e414a
+line-wrong-color=c94c5b
+separator-color=111214
+text-color=dcd8cc
+text-clear-color=7fb883
+text-ver-color=d4a24c
+text-wrong-color=c94c5b
+layout-bg-color=111214ee
+layout-text-color=d6d2c4

@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Блокировка экрана: сначала раскладка -> английская (us, первая в списке), чтобы пароль всегда вводился латиницей.
+exec 9>"${XDG_RUNTIME_DIR:-/tmp}/retro-lock.lock"
+flock -n 9 || exit 0
+pgrep -x swaylock >/dev/null && exit 0
+niri msg action switch-layout 0 2>/dev/null || true
+exec swaylock -f "$@"

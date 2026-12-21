@@ -1,0 +1,188 @@
+// Retro Minimal Dark — Waybar
+{
+  "layer": "top",
+  "position": "top",
+  "height": 32,
+  "spacing": 0,
+  "margin-top": 8,
+  "margin-left": 10,
+  "margin-right": 10,
+
+  "modules-left": [
+    "custom/menu",
+    "niri/workspaces",
+    "niri/window",
+    "mpris"
+  ],
+  "modules-center": [],
+  "modules-right": [
+    "idle_inhibitor",
+    "custom/dnd",
+    "cpu",
+    "memory",
+    "temperature",
+    "pulseaudio",
+    "battery",
+    "power-profiles-daemon",
+    "network",
+    "bluetooth",
+    "niri/language",
+    "clock",
+    "tray",
+    "custom/power"
+  ],
+
+  "custom/menu": {
+    "format": "::",
+    "tooltip-format": "Запуск программ (Super+D)",
+    "on-click": "pkill -x rofi || rofi -show drun -modi drun,run"
+  },
+
+  "niri/workspaces": {
+    "format": "{index}",
+    "on-scroll-up": "niri msg action focus-workspace-up",
+    "on-scroll-down": "niri msg action focus-workspace-down"
+  },
+
+  "niri/window": {
+    "format": "{title}",
+    "max-length": 28,
+    "separate-outputs": true
+  },
+
+  "mpris": {
+    "format": "♪ {artist} - {title}",
+    "format-paused": "|| {artist} - {title}",
+    "max-length": 30,
+    "on-click": "playerctl play-pause",
+    "on-scroll-up": "playerctl next",
+    "on-scroll-down": "playerctl previous"
+  },
+
+  "idle_inhibitor": {
+    "format": "{icon}",
+    "format-icons": {
+      "activated": "CAF",
+      "deactivated": "caf"
+    },
+    "tooltip-format-activated": "Кофеин включён: экран не гаснет",
+    "tooltip-format-deactivated": "Кофеин выключен: блокировка по таймеру"
+  },
+
+  "custom/dnd": {
+    "exec": "~/.local/bin/retro-dnd",
+    "return-type": "json",
+    "interval": 10,
+    "signal": 8,
+    "on-click": "~/.local/bin/retro-dnd toggle",
+    "on-click-right": "dunstctl history-pop"
+  },
+
+  "cpu": {
+    "format": "c {usage}%",
+    "interval": 3,
+    "tooltip-format": "CPU: {usage}% ({avg_frequency} GHz)",
+    "on-click": "kitty -e btop"
+  },
+
+  "memory": {
+    "format": "m {used:0.1f}G",
+    "interval": 5,
+    "tooltip-format": "RAM: {used:0.1f} / {total:0.1f} GiB"
+  },
+
+  "temperature": {
+    "thermal-zone": 0,
+    "hwmon-path-abs": "/sys/devices/platform/coretemp.0/hwmon",
+    "input-filename": "temp1_input",
+    "critical-threshold": 90,
+    "format": "t {temperatureC}°",
+    "interval": 5
+  },
+
+  "pulseaudio": {
+    "format": "v {volume}%",
+    "format-muted": "v mute",
+    "on-click": "pavucontrol",
+    "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+    "scroll-step": 5
+  },
+
+  "battery": {
+    "states": {
+      "warning": 25,
+      "critical": 12
+    },
+    "format": "b {capacity}%",
+    "format-charging": "b +{capacity}%",
+    "format-plugged": "b ={capacity}%",
+    "tooltip-format": "{timeTo} ({capacity}%)"
+  },
+
+  "power-profiles-daemon": {
+    "format": "{icon}",
+    "tooltip-format": "Профиль питания: {profile}\nКлик — переключить",
+    "tooltip": true,
+    "format-icons": {
+      "default": "bal",
+      "performance": "perf",
+      "balanced": "bal",
+      "power-saver": "eco"
+    }
+  },
+
+  "network": {
+    "format-wifi": "w {signalStrength}%",
+    "format-ethernet": "eth",
+    "format-disconnected": "net off",
+    "tooltip-format": "{essid} ({signalStrength}%)\n{ifname}: {ipaddr}",
+    "tooltip-format-ethernet": "{ifname}: {ipaddr}",
+    "tooltip-format-disconnected": "Нет подключения",
+    "on-click": "kitty -e nmtui"
+  },
+
+  "bluetooth": {
+    "format": "bt",
+    "format-on": "bt",
+    "format-off": "bt off",
+    "format-disabled": "bt off",
+    "format-connected": "bt *",
+    "format-connected-battery": "bt {device_battery_percentage}%",
+    "tooltip-format": "{controller_alias}: {status}",
+    "tooltip-format-connected": "{device_enumerate}",
+    "tooltip-format-enumerate-connected": "{device_alias}",
+    "on-click": "kcmshell6 kcm_bluetooth",
+    "on-click-right": "sh -c 'bluetoothctl show | grep -q \"Powered: yes\" && bluetoothctl power off || bluetoothctl power on'"
+  },
+
+  "niri/language": {
+    "format": "{}",
+    "format-en": "EN",
+    "format-ru": "RU",
+    "on-click": "niri msg action switch-layout next"
+  },
+
+  "clock": {
+    "format": "{:%Y-%m-%d %H:%M}",
+    "locale": "ru_RU.UTF-8",
+    "tooltip-format": "<tt>{calendar}</tt>",
+    "calendar": {
+      "mode": "month",
+      "format": {
+        "today": "<span color='#111214' background='#d6d2c4'><b> {} </b></span>",
+        "weekdays": "<span color='#d4a24c'>{}</span>"
+      }
+    }
+  },
+
+  "tray": {
+    "icon-size": 15,
+    "spacing": 6
+  },
+
+  "custom/power": {
+    "format": "[x]",
+    "tooltip-format": "Сеанс (Super+P / Ctrl+Alt+Del)",
+    "on-click": "~/.local/bin/retro-power"
+  }
+}

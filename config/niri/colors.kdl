@@ -1,0 +1,42 @@
+// Retro Minimal Dark — палитра (тёмный монохром + тёплый пергамент/кость + ретро-акценты)
+layout {
+    background-color "#111214"
+
+    focus-ring {
+        active-color   "#d6d2c4"
+        inactive-color "#3a3d45"
+        urgent-color   "#c94c5b"
+    }
+
+    tab-indicator {
+        active-color   "#d6d2c4"
+        inactive-color "#3a3d45"
+        urgent-color   "#c94c5b"
+    }
+
+    border {
+        active-color   "#d6d2c4"
+        inactive-color "#32353c"
+        urgent-color   "#c94c5b"
+    }
+
+    insert-hint {
+        color "#d6d2c455"
+    }
+
+    shadow {
+        color "#050507e0"
+    }
+}
+
+overview {
+    backdrop-color "#0d0e10"
+}
+
+recent-windows {
+    highlight {
+        active-color "#d6d2c4"
+        urgent-color "#c94c5b"
+        corner-radius 0
+    }
+}

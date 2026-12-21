@@ -1,0 +1,112 @@
+overview {
+    zoom 0.35
+    workspace-shadow {
+        softness 0
+        spread 2
+        offset x=4 y=4
+        color "#050507"
+    }
+    backdrop-color "#0d0e10"
+}
+
+cursor {
+    xcursor-theme "Bibata-Original-Classic"
+    xcursor-size 24
+}
+
+layout {
+    gaps 10
+    background-color "transparent"
+
+    center-focused-column "never"
+
+    preset-column-widths {
+        proportion 0.25
+        proportion 0.5
+        proportion 0.75
+    }
+    preset-window-heights {
+        proportion 0.25
+        proportion 0.5
+        proportion 0.75
+        proportion 1.0
+    }
+    default-column-width { proportion 0.5; }
+
+    focus-ring {
+        off
+        width 2
+    }
+
+    border {
+        on
+        width 2
+    }
+
+    tab-indicator {
+        width 4
+        gap 4
+        corner-radius 0
+        position "left"
+    }
+
+    // Жёсткая ретро-тень без размытия (стиль X11 / Plan 9 / Blackbox)
+    shadow {
+        on
+        softness 0
+        spread 0
+        offset x=5 y=5
+    }
+}
+
+// Быстрые, чёткие анимации без «желейности»
+animations {
+    on
+
+    workspace-switch {
+        spring damping-ratio=1.0 stiffness=1200 epsilon=0.0001
+    }
+
+    window-open {
+        duration-ms 120
+        curve "ease-out-quad"
+    }
+
+    window-close {
+        duration-ms 100
+        curve "ease-out-quad"
+    }
+
+    horizontal-view-movement {
+        spring damping-ratio=1.0 stiffness=950 epsilon=0.0001
+    }
+
+    window-movement {
+        spring damping-ratio=1.0 stiffness=1000 epsilon=0.0001
+    }
+
+    window-resize {
+        spring damping-ratio=1.0 stiffness=1000 epsilon=0.0001
+    }
+
+    config-notification-open-close {
+        spring damping-ratio=0.9 stiffness=1100 epsilon=0.001
+    }
+
+    exit-confirmation-open-close {
+        spring damping-ratio=0.9 stiffness=900 epsilon=0.01
+    }
+
+    screenshot-ui-open {
+        duration-ms 120
+        curve "ease-out-quad"
+    }
+
+    overview-open-close {
+        spring damping-ratio=1.0 stiffness=900 epsilon=0.0001
+    }
+
+    recent-windows-close {
+        spring damping-ratio=1.0 stiffness=900 epsilon=0.001
+    }
+}

@@ -1,0 +1,15 @@
+// Переменные в systemd/D-Bus для автозапуска и D-Bus-приложений
+spawn-at-startup "dbus-update-activation-environment" "--systemd" "QT_QPA_PLATFORMTHEME" "XCURSOR_THEME" "XCURSOR_SIZE" "ELECTRON_OZONE_PLATFORM_HINT"
+// Хранилище паролей KWallet
+spawn-at-startup "/usr/lib/pam_kwallet_init"
+spawn-at-startup "awww-daemon"
+spawn-sh-at-startup "sleep 1; awww img \"$(cat $HOME/.config/retro-wallpaper 2>/dev/null || echo $HOME/.local/share/wallpapers/retro-niri/01-dither-city-dark.png)\" --transition-type none"
+spawn-at-startup "waybar"
+spawn-at-startup "dunst"
+spawn-at-startup "xembedsniproxy"
+spawn-at-startup "/usr/lib/polkit-kde-authentication-agent-1"
+spawn-at-startup "~/.local/bin/retro-idle"
+spawn-at-startup "wl-paste" "--type" "text" "--watch" "cliphist" "store"
+spawn-at-startup "wl-paste" "--type" "image" "--watch" "cliphist" "store"
+// Happ — после бара, чтобы его значок попал в трей
+spawn-sh-at-startup "sleep 4; pgrep -x Happ >/dev/null || /opt/happ/bin/Happ --autostart"

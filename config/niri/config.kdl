@@ -1,0 +1,23 @@
+// Retro Minimal Dark — niri
+include "~/.config/niri/colors.kdl"
+include "~/.config/niri/inputs.kdl"
+include "~/.config/niri/outputs.kdl"
+include "~/.config/niri/layout.kdl"
+include "~/.config/niri/startup.kdl"
+include "~/.config/niri/rules.kdl"
+include "~/.config/niri/binds.kdl"
+
+prefer-no-csd
+
+hotkey-overlay {
+    skip-at-startup
+}
+
+environment {
+    QT_QPA_PLATFORMTHEME "kde"
+    XCURSOR_THEME "Bibata-Original-Classic"
+    XCURSOR_SIZE "24"
+    ELECTRON_OZONE_PLATFORM_HINT "auto"
+}
+
+screenshot-path "~/Изображения/Снимки экрана/Снимок экрана от %Y-%m-%d %H-%M-%S.png"
