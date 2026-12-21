@@ -1,0 +1,224 @@
+/* Retro Minimal Dark — Firefox userChrome.css
+ * Острые 0px углы, тонкие 1px рамки, инвертированная активная вкладка, Terminus (TTF) */
+
+:root {
+  --retro-bg:     #111214;
+  --retro-bg2:    #181a1d;
+  --retro-bar:    #1a1c20;
+  --retro-fg:     #dcd8cc;
+  --retro-hi:     #d6d2c4;
+  --retro-dim:    #7c7f87;
+  --retro-line:   #3e414a;
+  --retro-border: #8c8a82;
+  --retro-teal:   #5ea8a7;
+  --retro-red:    #c94c5b;
+  --retro-amber:  #d4a24c;
+
+  --lwt-accent-color: var(--retro-bg) !important;
+  --lwt-text-color: var(--retro-fg) !important;
+  --toolbar-bgcolor: var(--retro-bg) !important;
+  --toolbar-color: var(--retro-fg) !important;
+  --toolbar-field-background-color: var(--retro-bg2) !important;
+  --toolbar-field-color: var(--retro-fg) !important;
+  --toolbar-field-border-color: var(--retro-line) !important;
+  --toolbar-field-focus-background-color: var(--retro-bg2) !important;
+  --toolbar-field-focus-color: var(--retro-fg) !important;
+  --toolbar-field-focus-border-color: var(--retro-border) !important;
+  --urlbar-box-bgcolor: var(--retro-bar) !important;
+  --urlbar-box-text-color: var(--retro-fg) !important;
+  --urlbarView-hover-background: var(--retro-bar) !important;
+  --urlbarView-highlight-background: var(--retro-hi) !important;
+  --urlbarView-highlight-color: var(--retro-bg) !important;
+  --arrowpanel-background: var(--retro-bg) !important;
+  --arrowpanel-color: var(--retro-fg) !important;
+  --arrowpanel-border-color: var(--retro-border) !important;
+  --panel-separator-color: var(--retro-line) !important;
+  --sidebar-background-color: var(--retro-bg) !important;
+  --sidebar-text-color: var(--retro-fg) !important;
+  --sidebar-border-color: var(--retro-line) !important;
+  --chrome-content-separator-color: var(--retro-line) !important;
+  --focus-outline-color: var(--retro-border) !important;
+
+  /* 0px углы везде */
+  --tab-border-radius: 0px !important;
+  --toolbarbutton-border-radius: 0px !important;
+  --border-radius-small: 0px !important;
+  --border-radius-medium: 0px !important;
+  --arrowpanel-border-radius: 0px !important;
+  --panel-border-radius: 0px !important;
+  --urlbar-icon-border-radius: 0px !important;
+  --tab-min-height: 28px !important;
+}
+
+* {
+  font-family: "Terminus (TTF)", "JetBrainsMono Nerd Font", monospace !important;
+  border-radius: 0px !important;
+}
+
+/* Главная верхняя область и панель вкладок */
+#navigator-toolbox,
+#TabsToolbar,
+#titlebar,
+#nav-bar,
+#PersonalToolbar {
+  background-color: var(--retro-bg) !important;
+  background-image: none !important;
+  color: var(--retro-fg) !important;
+  box-shadow: none !important;
+}
+
+#navigator-toolbox {
+  border-bottom: 1px solid var(--retro-line) !important;
+}
+
+#TabsToolbar {
+  border-bottom: 1px solid var(--retro-line) !important;
+  padding: 2px 4px 0 4px !important;
+}
+
+/* Вкладки: плоские, 0px, активная — строгая ретро-инверсия */
+.tabbrowser-tab {
+  padding-inline: 1px !important;
+}
+
+.tab-background {
+  background-color: var(--retro-bg) !important;
+  border: 1px solid transparent !important;
+  border-bottom: none !important;
+  box-shadow: none !important;
+  margin-block: 0 !important;
+}
+
+.tabbrowser-tab:not([selected]) .tab-label-container,
+.tabbrowser-tab:not([selected]) .tab-icon-image,
+.tabbrowser-tab:not([selected]) .tab-close-button {
+  color: var(--retro-dim) !important;
+  opacity: 0.85 !important;
+}
+
+.tabbrowser-tab:hover:not([selected]) .tab-background {
+  background-color: var(--retro-bar) !important;
+  border-color: var(--retro-line) !important;
+}
+
+.tabbrowser-tab[selected] .tab-background {
+  background-color: var(--retro-hi) !important;
+  border: 1px solid var(--retro-hi) !important;
+  box-shadow: none !important;
+}
+
+.tabbrowser-tab[selected] .tab-label,
+.tabbrowser-tab[selected] .tab-close-button {
+  color: var(--retro-bg) !important;
+  font-weight: bold !important;
+  fill: var(--retro-bg) !important;
+}
+
+.tabbrowser-tab[selected] .tab-close-button:hover {
+  background-color: var(--retro-red) !important;
+  color: var(--retro-bg) !important;
+  fill: var(--retro-bg) !important;
+}
+
+/* Панель навигации и адресная строка */
+#nav-bar {
+  padding: 3px 6px !important;
+  border: none !important;
+}
+
+#urlbar-background {
+  background-color: var(--retro-bg2) !important;
+  border: 1px solid var(--retro-line) !important;
+  box-shadow: none !important;
+}
+
+#urlbar[focused="true"] > #urlbar-background,
+#urlbar[open] > #urlbar-background {
+  background-color: var(--retro-bg2) !important;
+  border: 1px solid var(--retro-border) !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+#urlbar-input {
+  color: var(--retro-fg) !important;
+  font-size: 14px !important;
+}
+
+.urlbarView {
+  background-color: var(--retro-bg) !important;
+  color: var(--retro-fg) !important;
+  border-top: 1px solid var(--retro-line) !important;
+}
+
+.urlbarView-row[selected] {
+  background-color: var(--retro-hi) !important;
+  color: var(--retro-bg) !important;
+}
+
+.urlbarView-row[selected] .urlbarView-url,
+.urlbarView-row[selected] .urlbarView-title {
+  color: var(--retro-bg) !important;
+}
+
+.urlbarView-url {
+  color: var(--retro-teal) !important;
+}
+
+/* Кнопки тулбара и панели закладок */
+toolbarbutton.toolbarbutton-1:hover > .toolbarbutton-icon,
+toolbarbutton.toolbarbutton-1:hover > .toolbarbutton-badge-stack,
+#PersonalToolbar toolbarbutton:hover {
+  background-color: var(--retro-bar) !important;
+  color: var(--retro-hi) !important;
+}
+
+#PersonalToolbar {
+  border-top: 1px solid var(--retro-line) !important;
+  padding: 2px 6px !important;
+}
+
+/* Меню, попапы, контекстные меню — 1px тонкая рамка */
+menupopup,
+panel {
+  --panel-background: var(--retro-bg) !important;
+  --panel-color: var(--retro-fg) !important;
+  --panel-border-color: var(--retro-border) !important;
+  --panel-shadow: none !important;
+}
+
+menuitem[_moz-menuactive="true"],
+menu[_moz-menuactive="true"] {
+  background-color: var(--retro-hi) !important;
+  color: var(--retro-bg) !important;
+}
+
+/* Полоса поиска (Ctrl+F) */
+findbar {
+  background-color: var(--retro-bg) !important;
+  border-top: 1px solid var(--retro-line) !important;
+  color: var(--retro-fg) !important;
+}
+
+.findbar-textbox {
+  background-color: var(--retro-bg2) !important;
+  border: 1px solid var(--retro-line) !important;
+  color: var(--retro-fg) !important;
+}
+
+.findbar-textbox:focus {
+  border-color: var(--retro-border) !important;
+}
+
+/* Боковая панель */
+#sidebar-header {
+  background-color: var(--retro-bar) !important;
+  border-bottom: 1px solid var(--retro-line) !important;
+  color: var(--retro-hi) !important;
+}
+
+#sidebar-splitter {
+  border: none !important;
+  background-color: var(--retro-line) !important;
+  width: 1px !important;
+}

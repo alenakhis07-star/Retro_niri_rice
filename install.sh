@@ -93,6 +93,32 @@ rm -rf "$HOME/.local/share/icons/Retro98"
 cp -a "$R/icons/Retro98" "$HOME/.local/share/icons/Retro98"
 gtk-update-icon-cache -f "$HOME/.local/share/icons/Retro98" 2>/dev/null || true
 
+echo "==> Тема Firefox (userChrome.css + userContent.css)"
+shopt -s nullglob
+ff_applied=0
+for ff_base in "$HOME/.mozilla/firefox" "$HOME/.config/mozilla/firefox"; do
+  for prof in "$ff_base"/*.default*; do
+    [ -d "$prof" ] || continue
+    mkdir -p "$BK/firefox/$(basename "$prof")"
+    [ -e "$prof/chrome" ] && cp -a "$prof/chrome" "$BK/firefox/$(basename "$prof")/" || true
+    [ -e "$prof/user.js" ] && cp -a "$prof/user.js" "$BK/firefox/$(basename "$prof")/" || true
+    mkdir -p "$prof/chrome"
+    cp -a "$R/config/firefox/chrome/." "$prof/chrome/"
+    # Добавляем нужные user_pref, не затирая прочие пользовательские настройки в user.js
+    touch "$prof/user.js"
+    while IFS= read -r line; do
+      [ -z "$line" ] && continue
+      case "$line" in //*) continue ;; esac
+      key=$(printf '%s' "$line" | sed -n 's/^user_pref("\([^"]*\)".*/\1/p')
+      [ -n "$key" ] && sed -i "/user_pref(\"$key\"/d" "$prof/user.js"
+      printf '%s\n' "$line" >> "$prof/user.js"
+    done < "$R/config/firefox/user.js"
+    ff_applied=$((ff_applied + 1))
+  done
+done
+shopt -u nullglob
+[ "$ff_applied" -gt 0 ] && echo "   применено к профилям Firefox: $ff_applied (перезапусти Firefox)" || echo "   профиль Firefox пока не найден — запусти Firefox один раз и повтори ./install.sh"
+
 echo "==> Файловый менеджер yazi по умолчанию в niri, D-Bus FileManager1 и тёмная схема GTK"
 mkdir -p "$HOME/.local/share/applications" "$HOME/.local/share/dbus-1/services"
 cp "$R/config/applications/yazi-kitty.desktop" "$HOME/.local/share/applications/"
@@ -114,7 +140,7 @@ if [ -n "${NIRI_SOCKET:-}" ]; then
 fi
 
 echo
-echo "Готово! Retro Minimal Dark (niri + nvim + yazi) установлен."
+echo "Готово! Retro Minimal Dark (niri + nvim + yazi + firefox) установлен."
 echo "Для темы экрана входа SDDM:  ./install.sh --sddm"
 echo "Для лимита батареи 40%:      ./install.sh --battery-limit"
 echo "Резервная копия прошлых настроек: $BK"

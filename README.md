@@ -10,6 +10,7 @@
 ![Меню сеанса и CRT-teal обои](docs/04-power-crt-teal.png)
 ![Neovim и Yazi](docs/05-nvim-and-yazi.png)
 ![Экран входа SDDM](docs/06-sddm-login.png)
+![Firefox в стиле Retro Minimal Dark](docs/07-firefox.png)
 
 ## Что входит
 
@@ -22,6 +23,7 @@
 - **Neovim (LazyVim)** (`config/nvim/`): вся IDE-начинка из прошлой сборки (`clangd`, `pyright`, `ruff`, `bashls`, `cmake-tools`, `<Space>r`, `<Space>m`, русская раскладка), перекрашенная в тёмный ретро-монохром с острыми `single`-рамками и плоским `lualine`.
 - **Файловый менеджер — yazi** (`config/yazi/`, `Super+E`): заменяет Nautilus; строгий `plain`-стиль с инверсией выделения, интеграция с `nvim` и `org.freedesktop.FileManager1` («показать в папке»).
 - **Экран входа — SDDM** (`sddm/retro-minimal-dark/`): лёгкая Qt6 QML-тема с дизер-фоном, верхней ретро-полосой статуса, датой через точку, индикатором раскладки и классическим окном входа `OK / Clear / niri`.
+- **Firefox** (`config/firefox/`): `userChrome.css`, `userContent.css` и `user.js` — `0px` углы, тонкие `1px` рамки, инвертированная активная вкладка (`#d6d2c4` / `#111214`), шрифт `Terminus (TTF)` и тёмная стартовая страница `about:newtab`.
 - **Ограничение заряда батареи до 40%** (`scripts/battery-limit.sh`): загружает `msi-ec`, ставит `charge_control_end_threshold=40` и включает systemd-сервис для автоприменения при старте и после сна.
 - **Лаунчер, меню сеанса и блокировка** (`config/rofi/`, `config/swaylock/`, `bin/retro-power`, `bin/retro-lock`): единый строгий стиль, автоматическое переключение на `EN` перед блокировкой.
 - **Обои** (`wallpapers/`, `Super+W` для переключения):
