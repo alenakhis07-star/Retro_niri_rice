@@ -4,7 +4,7 @@ binds {
     Mod+Return hotkey-overlay-title="Терминал" { spawn "kitty"; }
     Mod+E      hotkey-overlay-title="Файлы (yazi)" { spawn "kitty" "--class" "yazi" "-T" "yazi" "-e" "yazi"; }
     Mod+B      hotkey-overlay-title="Firefox"  { spawn "firefox"; }
-    Mod+D      hotkey-overlay-title="Запуск программ" { spawn-sh "pkill -x rofi || rofi -show drun -modi drun,run"; }
+    Mod+D      hotkey-overlay-title="Запуск программ" { spawn-sh "pkill -x wofi || wofi --show drun"; }
     Mod+V      hotkey-overlay-title="Буфер обмена" { spawn "~/.local/bin/retro-clipboard"; }
     Mod+Shift+V { spawn-sh "cliphist wipe; wl-copy --clear; notify-send -a clipboard 'Буфер обмена' 'История очищена'"; }
     Mod+W      hotkey-overlay-title="Сменить обои" { spawn "~/.local/bin/retro-wallpaper"; }

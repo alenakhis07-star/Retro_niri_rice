@@ -38,7 +38,7 @@
   "custom/menu": {
     "format": "::",
     "tooltip-format": "Запуск программ (Super+D)",
-    "on-click": "pkill -x rofi || rofi -show drun -modi drun,run"
+    "on-click": "pkill -x wofi || wofi --show drun"
   },
 
   "niri/workspaces": {

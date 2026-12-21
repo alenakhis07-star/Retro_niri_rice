@@ -6,31 +6,31 @@
   html,
   body {
     background-color: #111214 !important;
-    color: #b8b4a8 !important;
+    color: #cbc7bb !important;
     font-family: "Terminus (TTF)", "JetBrainsMono Nerd Font", monospace !important;
     --newtab-background-color: #111214 !important;
     --newtab-background-color-secondary: #181a1d !important;
-    --newtab-text-primary-color: #b8b4a8 !important;
+    --newtab-text-primary-color: #cbc7bb !important;
     --newtab-text-secondary-color: #7c7f87 !important;
-    --newtab-primary-action-background: #9e9a8f !important;
+    --newtab-primary-action-background: #bab6ab !important;
     --newtab-primary-element-text-color: #111214 !important;
     --newtab-border-color: #3e414a !important;
     --newtab-element-hover-color: #1a1c20 !important;
-    --newtab-focus-outline: #7c7f87 !important;
-    --newtab-focus-border: #7c7f87 !important;
-    --newtab-focus-border-selected: #9e9a8f !important;
-    --brand-color-accent: #9e9a8f !important;
-    --color-accent-primary: #9e9a8f !important;
-    --color-accent-primary-hover: #b8b4a8 !important;
-    --color-accent-primary-active: #8a867c !important;
-    --button-background-color-primary: #9e9a8f !important;
-    --button-background-color-primary-hover: #b8b4a8 !important;
+    --newtab-focus-outline: #8c8a82 !important;
+    --newtab-focus-border: #8c8a82 !important;
+    --newtab-focus-border-selected: #bab6ab !important;
+    --brand-color-accent: #bab6ab !important;
+    --color-accent-primary: #bab6ab !important;
+    --color-accent-primary-hover: #cbc7bb !important;
+    --color-accent-primary-active: #a39f94 !important;
+    --button-background-color-primary: #bab6ab !important;
+    --button-background-color-primary-hover: #cbc7bb !important;
     --button-text-color-primary: #111214 !important;
     --icon-color-critical: #c94c5b !important;
   }
 
   .logo-and-wordmark .logo {
-    filter: grayscale(1) brightness(0.85) !important;
+    filter: grayscale(1) brightness(1.0) !important;
   }
 
   * {
@@ -42,7 +42,7 @@
   .search-wrapper input {
     background-color: #181a1d !important;
     border: 1px solid #3e414a !important;
-    color: #b8b4a8 !important;
+    color: #cbc7bb !important;
   }
 
   .search-wrapper .search-handoff-button:hover,
@@ -62,12 +62,12 @@
   }
 
   .top-site-outer .title {
-    color: #b8b4a8 !important;
+    color: #cbc7bb !important;
   }
 
   /* Убираем отвлекающий логотип/промо на пустой странице для чистого минимализма */
   .logo-and-wordmark .wordmark {
-    filter: grayscale(1) brightness(0.85) !important;
+    filter: grayscale(1) brightness(1.0) !important;
   }
 
   .personalize-button {
@@ -77,7 +77,7 @@
   }
 
   .personalize-button:hover {
-    background-color: #9e9a8f !important;
+    background-color: #bab6ab !important;
     color: #111214 !important;
   }
 }
@@ -85,12 +85,12 @@
 @-moz-document url-prefix("about:preferences"), url-prefix("about:addons"), url-prefix("about:config") {
   :root {
     --in-content-page-background: #111214 !important;
-    --in-content-page-color: #b8b4a8 !important;
+    --in-content-page-color: #cbc7bb !important;
     --in-content-box-background: #181a1d !important;
     --in-content-box-border-color: #3e414a !important;
     --in-content-border-color: #3e414a !important;
-    --in-content-accent-color: #9e9a8f !important;
-    --in-content-primary-button-background: #9e9a8f !important;
+    --in-content-accent-color: #bab6ab !important;
+    --in-content-primary-button-background: #bab6ab !important;
     --in-content-primary-button-text-color: #111214 !important;
     --in-content-link-color: #5ea8a7 !important;
     --border-radius-small: 0px !important;

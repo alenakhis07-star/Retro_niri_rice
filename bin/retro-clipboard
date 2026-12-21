@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Super+V: история буфера обмена (cliphist + rofi в ретро-стиле)
-sel=$(cliphist list | rofi -dmenu -i -p "<- clip " -display-columns 2 \
-  -theme-str 'window { width: 640px; } listview { lines: 10; } element-icon { enabled: false; }') || exit 0
-printf '%s' "$sel" | cliphist decode | wl-copy
+# Super+V: история буфера обмена (cliphist + wofi в ретро-стиле)
+pkill -x wofi && exit 0
+sel=$(cliphist list | wofi --dmenu --insensitive --prompt "<- clip" --width 640 --height 420 --cache-file /dev/null) || exit 0
+[ -n "$sel" ] && printf '%s' "$sel" | cliphist decode | wl-copy

@@ -1,0 +1,15 @@
+# Retro Minimal Dark — wofi
+show=drun
+width=540
+height=360
+location=center
+allow_images=true
+image_size=20
+insensitive=true
+matching=fuzzy
+sort_order=default
+hide_scroll=true
+no_actions=true
+term=kitty
+prompt=<- search...
+key_expand=Tab

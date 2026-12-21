@@ -41,7 +41,7 @@ fi
 if [ "${1:-}" = "--packages" ]; then
   echo "==> Установка пакетов для niri, yazi, nvim и ретро-шрифта Terminus"
   sudo pacman -S --needed \
-    niri xwayland-satellite waybar rofi dunst swaylock-effects swayidle awww \
+    niri xwayland-satellite waybar wofi dunst swaylock-effects swayidle awww \
     kitty neovim yazi ffmpeg 7zip jq poppler fd ripgrep fzf zoxide imagemagick \
     python-nbformat jupyter-notebook \
     fastfetch btop playerctl brightnessctl grim slurp cliphist wl-clipboard \
@@ -52,7 +52,7 @@ fi
 BK="$HOME/.cache/retro-niri-backup-$(date +%F-%H%M%S)"
 mkdir -p "$BK"
 echo "==> Резервная копия текущих конфигов: $BK"
-for d in niri waybar rofi dunst swaylock kitty fastfetch yazi nvim gtk-3.0 gtk-4.0 wireplumber wiremix bluetui; do
+for d in niri waybar wofi dunst swaylock kitty fastfetch yazi nvim gtk-3.0 gtk-4.0 wireplumber wiremix bluetui; do
   [ -e "$HOME/.config/$d" ] && cp -a "$HOME/.config/$d" "$BK/" || true
 done
 
@@ -61,8 +61,8 @@ mkdir -p "$HOME/.local/share/wallpapers/retro-niri"
 cp -a "$R/wallpapers/." "$HOME/.local/share/wallpapers/retro-niri/"
 echo "$HOME/.local/share/wallpapers/retro-niri/01-dither-city-dark.png" > "$HOME/.config/retro-wallpaper"
 
-echo "==> Конфиги niri, waybar, dunst, rofi, swaylock, fastfetch, yazi, gtk, wireplumber, wiremix, bluetui"
-for d in niri waybar rofi dunst swaylock fastfetch yazi gtk-3.0 gtk-4.0 wireplumber wiremix bluetui; do
+echo "==> Конфиги niri, waybar, dunst, wofi, swaylock, fastfetch, yazi, gtk, wireplumber, wiremix, bluetui"
+for d in niri waybar wofi dunst swaylock fastfetch yazi gtk-3.0 gtk-4.0 wireplumber wiremix bluetui; do
   mkdir -p "$HOME/.config/$d"
   cp -a "$R/config/$d/." "$HOME/.config/$d/"
 done
@@ -97,11 +97,8 @@ mkdir -p "$HOME/.local/share/color-schemes"
 cp "$R/config/color-schemes/RetroMinimalDark.colors" "$HOME/.local/share/color-schemes/"
 command -v plasma-apply-colorscheme >/dev/null && plasma-apply-colorscheme RetroMinimalDark 2>/dev/null || true
 
-echo "==> Ретро-иконки Retro98 (для rofi) и Redacted + Tela-circle-dark (для GTK/Qt)"
+echo "==> Иконки Redacted + Tela-circle-dark (для GTK/Qt/wofi)"
 mkdir -p "$HOME/.local/share/icons"
-rm -rf "$HOME/.local/share/icons/Retro98"
-cp -a "$R/icons/Retro98" "$HOME/.local/share/icons/Retro98"
-gtk-update-icon-cache -f "$HOME/.local/share/icons/Retro98" 2>/dev/null || true
 if [ ! -d "$HOME/.local/share/icons/Tela-circle-dark" ] && [ ! -d "/usr/share/icons/Tela-circle-dark" ]; then
   echo "   ставлю базовый пак Tela-circle-dark из GitHub..."
   TELA_TMP="$(mktemp -d)"

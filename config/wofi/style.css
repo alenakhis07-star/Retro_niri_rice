@@ -1,0 +1,76 @@
+/* Retro Minimal Dark — wofi (двойная пиксельная рамка, 0px углы, инверсия выделения) */
+* {
+    font-family: "Terminus (TTF)", "JetBrainsMono Nerd Font", monospace;
+    font-size: 15px;
+    border-radius: 0px;
+}
+
+window {
+    margin: 0px;
+    background-color: #111214;
+    border: 2px solid #b5b2a6;
+    color: #dcd8cc;
+}
+
+#outer-box {
+    margin: 10px;
+    padding: 0px;
+    border: none;
+    background-color: #111214;
+}
+
+#input {
+    margin: 0px 0px 8px 0px;
+    padding: 6px 10px;
+    border: 1px solid #4a4d57;
+    background-color: #1a1c20;
+    color: #dcd8cc;
+    box-shadow: none;
+}
+
+#input:focus {
+    border-color: #b5b2a6;
+    box-shadow: none;
+}
+
+#inner-box {
+    margin: 0px;
+    padding: 0px;
+    border: none;
+    background-color: #111214;
+}
+
+#scroll {
+    margin: 0px;
+    padding: 0px;
+    border: none;
+}
+
+#entry {
+    margin: 1px 0px;
+    padding: 6px 10px;
+    border: none;
+    background-color: transparent;
+    color: #dcd8cc;
+}
+
+#entry:selected {
+    background-color: #d6d2c4;
+    color: #111214;
+    outline: none;
+}
+
+#text {
+    margin: 0px;
+    padding: 0px;
+    color: inherit;
+}
+
+#text:selected {
+    color: #111214;
+    font-weight: bold;
+}
+
+#img {
+    margin-right: 10px;
+}
