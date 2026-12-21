@@ -201,14 +201,12 @@ window#waybar.empty #window {
     color: @teal;
 }
 
-/* Индикатор раскладки клавиатуры — выделенный ретро-блок, всегда заметен */
+/* Индикатор раскладки клавиатуры — чистый выделенный текст без рамки */
 #language {
-    background-color: @bg2;
     color: @hi;
     font-weight: bold;
-    border: 1px solid @hi;
     padding: 0 8px;
-    margin: 5px 6px;
+    margin: 4px 0;
 }
 
 #language:hover {

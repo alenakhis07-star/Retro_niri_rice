@@ -4,9 +4,9 @@
     "type": "file",
     "source": "~/.config/fastfetch/cat.txt",
     "padding": {
-      "top": 1,
-      "left": 1,
-      "right": 3
+      "top": 0,
+      "left": 0,
+      "right": 2
     },
     "color": {
       "1": "white"
@@ -22,12 +22,10 @@
   "modules": [
     "title",
     "separator",
-    { "type": "os", "key": "os  " },
-    { "type": "kernel", "key": "kern" },
+    { "type": "os", "key": "os  ", "format": "{2}" },
+    { "type": "kernel", "key": "kern", "format": "{2}" },
     { "type": "uptime", "key": "up  " },
-    { "type": "wm", "key": "wm  " },
-    { "type": "memory", "key": "mem " },
-    "break",
-    { "type": "colors", "symbol": "block", "block": { "width": 2 } }
+    { "type": "wm", "key": "wm  ", "format": "{1}" },
+    { "type": "memory", "key": "mem ", "format": "{1} / {2}" }
   ]
 }

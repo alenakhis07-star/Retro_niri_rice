@@ -1,10 +1,15 @@
 #!/usr/bin/env bash
 # Retro Minimal Dark — установщик оформления для niri.
-#   ./install.sh            — установить конфиги, скрипты и обои (без sudo)
-#   ./install.sh --packages — дополнительно поставить недостающие пакеты через pacman (нужен sudo)
+#   ./install.sh                — установить конфиги, скрипты и обои (без sudo)
+#   ./install.sh --packages     — дополнительно поставить недостающие пакеты через pacman (нужен sudo)
+#   ./install.sh --battery-limit — ограничить заряд батареи ноутбука до 40% (нужен sudo)
 set -euo pipefail
 R="$(cd "$(dirname "$0")" && pwd)"
-chmod +x "$R"/bin/*
+chmod +x "$R"/bin/* "$R"/scripts/*
+
+if [ "${1:-}" = "--battery-limit" ]; then
+  exec sudo bash "$R/scripts/battery-limit.sh" "${2:-40}"
+fi
 
 if [ "${1:-}" = "--packages" ]; then
   echo "==> Установка пакетов для niri и ретро-шрифта Terminus"
@@ -49,11 +54,18 @@ mkdir -p "$HOME/.local/bin"
 install -m755 "$R"/bin/retro-* "$HOME/.local/bin/"
 mkdir -p "$HOME/Изображения/Снимки экрана"
 
-echo "==> D-Bus FileManager1 и тёмная схема GTK"
+echo "==> Ретро-иконки Retro98 (поверх SE98C)"
+mkdir -p "$HOME/.local/share/icons"
+rm -rf "$HOME/.local/share/icons/Retro98"
+cp -a "$R/icons/Retro98" "$HOME/.local/share/icons/Retro98"
+gtk-update-icon-cache -f "$HOME/.local/share/icons/Retro98" 2>/dev/null || true
+
+echo "==> D-Bus FileManager1, тёмная схема GTK и ретро-иконки Retro98"
 mkdir -p "$HOME/.local/share/dbus-1/services"
 printf '[D-BUS Service]\nName=org.freedesktop.FileManager1\nExec=%s/.local/bin/retro-filemanager1\n' "$HOME" \
   > "$HOME/.local/share/dbus-1/services/org.freedesktop.FileManager1.service"
 gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark' 2>/dev/null || true
+gsettings set org.gnome.desktop.interface icon-theme 'Retro98' 2>/dev/null || true
 
 # Если запущено внутри активной сессии niri — мягко перезапускаем бар и уведомления
 if [ -n "${NIRI_SOCKET:-}" ]; then

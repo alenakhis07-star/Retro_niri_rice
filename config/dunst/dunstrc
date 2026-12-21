@@ -9,7 +9,7 @@
     gap_size = 6
     padding = 10
     horizontal_padding = 14
-    frame_width = 2
+    frame_width = 1
     frame_color = "#d6d2c4"
     corner_radius = 0
     separator_height = 1
@@ -21,7 +21,7 @@
     alignment = left
     vertical_alignment = center
     icon_position = left
-    icon_theme = Papirus-Dark
+    icon_theme = Retro98
     enable_recursive_icon_lookup = true
     min_icon_size = 24
     max_icon_size = 40

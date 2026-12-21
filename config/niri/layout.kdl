@@ -40,11 +40,11 @@ layout {
 
     border {
         on
-        width 2
+        width 1
     }
 
     tab-indicator {
-        width 4
+        width 3
         gap 4
         corner-radius 0
         position "left"
@@ -55,7 +55,7 @@ layout {
         on
         softness 0
         spread 0
-        offset x=5 y=5
+        offset x=4 y=4
     }
 }
 

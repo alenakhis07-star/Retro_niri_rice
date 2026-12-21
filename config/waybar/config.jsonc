@@ -163,7 +163,7 @@
   },
 
   "clock": {
-    "format": "{:%Y-%m-%d %H:%M}",
+    "format": "{:%d.%m.%Y %H:%M}",
     "locale": "ru_RU.UTF-8",
     "tooltip-format": "<tt>{calendar}</tt>",
     "calendar": {

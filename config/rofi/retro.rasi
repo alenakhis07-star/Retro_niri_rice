@@ -14,10 +14,10 @@
 window {
     width: 540px;
     background-color: @bg;
-    border: 2px;
+    border: 1px;
     border-color: @hi;
     border-radius: 0px;
-    padding: 3px;
+    padding: 2px;
 }
 
 mainbox {

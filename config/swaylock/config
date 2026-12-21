@@ -5,7 +5,7 @@ effect-vignette=0.35:0.85
 fade-in=0.15
 clock
 timestr=%H:%M:%S
-datestr=%Y-%m-%d
+datestr=%d.%m.%Y
 font=Terminus (TTF)
 font-size=28
 indicator

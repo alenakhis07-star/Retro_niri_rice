@@ -1,7 +1,7 @@
 configuration {
     modi: "drun,run";
     show-icons: true;
-    icon-theme: "Papirus-Dark";
+    icon-theme: "Retro98";
     font: "Terminus (TTF) 13";
     display-drun: "<- ";
     display-run: "$ ";
