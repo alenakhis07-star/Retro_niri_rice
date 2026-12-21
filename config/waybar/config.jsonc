@@ -154,7 +154,7 @@
     "tooltip-format": "{essid} ({signalStrength}%)\n{ifname}: {ipaddr}",
     "tooltip-format-ethernet": "{ifname}: {ipaddr}",
     "tooltip-format-disconnected": "Нет подключения",
-    "on-click": "kitty -e nmtui"
+    "on-click": "sh -c 'pkill -x nmtui || kitty --class retro-popup -T nmtui -e nmtui'"
   },
 
   "bluetooth": {
