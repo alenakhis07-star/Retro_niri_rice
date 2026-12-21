@@ -66,6 +66,10 @@ for d in niri waybar rofi dunst swaylock fastfetch yazi gtk-3.0 gtk-4.0 wireplum
   mkdir -p "$HOME/.config/$d"
   cp -a "$R/config/$d/." "$HOME/.config/$d/"
 done
+# Удаляем оставшиеся от старой темы (Breeze/StrawberryNight/Catppuccin) файлы, перебивающие gtk.css
+rm -rf "$HOME/.config/gtk-3.0/colors.css" "$HOME/.config/gtk-3.0/window_decorations.css" "$HOME/.config/gtk-3.0/assets"
+rm -rf "$HOME/.config/gtk-4.0/colors.css" "$HOME/.config/gtk-4.0/gtk-dark.css" "$HOME/.config/gtk-4.0/window_decorations.css" \
+       "$HOME/.config/gtk-4.0/maximized.css" "$HOME/.config/gtk-4.0/tiled.css" "$HOME/.config/gtk-4.0/assets"
 sed -i "s#@HOME@#$HOME#g" "$HOME/.config/swaylock/config"
 
 echo "==> Neovim (LazyVim в стиле Retro Minimal Dark)"
@@ -87,6 +91,11 @@ echo "==> Скрипты ~/.local/bin/retro-*"
 mkdir -p "$HOME/.local/bin"
 install -m755 "$R"/bin/retro-* "$HOME/.local/bin/"
 mkdir -p "$HOME/Изображения/Снимки экрана"
+
+echo "==> Цветовая схема KDE/Qt: RetroMinimalDark"
+mkdir -p "$HOME/.local/share/color-schemes"
+cp "$R/config/color-schemes/RetroMinimalDark.colors" "$HOME/.local/share/color-schemes/"
+command -v plasma-apply-colorscheme >/dev/null && plasma-apply-colorscheme RetroMinimalDark 2>/dev/null || true
 
 echo "==> Ретро-иконки Retro98 (поверх SE98C)"
 mkdir -p "$HOME/.local/share/icons"
@@ -131,6 +140,7 @@ gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark' 2>/dev/null
 gsettings set org.gnome.desktop.interface gtk-theme 'Adwaita-dark' 2>/dev/null || true
 gsettings set org.gnome.desktop.interface icon-theme 'Retro98' 2>/dev/null || true
 gsettings set org.gnome.desktop.interface font-name 'Terminus (TTF) 12' 2>/dev/null || true
+gsettings set org.gnome.desktop.interface cursor-theme 'Bibata-Original-Classic' 2>/dev/null || true
 
 # Если запущено внутри активной сессии niri — мягко перезапускаем бар и уведомления
 if [ -n "${NIRI_SOCKET:-}" ]; then
