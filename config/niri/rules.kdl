@@ -57,3 +57,13 @@ window-rule {
     open-focused false
     default-floating-position x=12 y=12 relative-to="bottom-right"
 }
+
+// на случай если rofi запускается как XWayland-окно
+window-rule {
+    match app-id="^[Rr]ofi$"
+    open-floating true
+    geometry-corner-radius 0
+    draw-border-with-background false
+    border { off; }
+    shadow { off; }
+}

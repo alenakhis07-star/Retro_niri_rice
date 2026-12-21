@@ -14,7 +14,10 @@ fi
 
 if [ "${1:-}" = "--sddm" ]; then
   echo "==> Установка темы экрана входа SDDM: retro-minimal-dark"
-  sudo pacman -S --needed sddm qt6-svg terminus-font-ttf
+  sudo pacman -S --needed sddm qt6-svg
+  if ! fc-list | grep -qi "Terminus (TTF)"; then
+    echo "   подсказка: шрифт 'Terminus (TTF)' ставится из AUR (paru -S terminus-font-ttf)"
+  fi
   sudo rm -rf /usr/share/sddm/themes/retro-minimal-dark
   sudo cp -a "$R/sddm/retro-minimal-dark" /usr/share/sddm/themes/retro-minimal-dark
   sudo mkdir -p /etc/sddm.conf.d
@@ -41,35 +44,45 @@ fi
 if [ "${1:-}" = "--packages" ]; then
   echo "==> Установка пакетов для niri, yazi, nvim и ретро-шрифта Terminus"
   sudo pacman -S --needed \
-    niri xwayland-satellite waybar wofi dunst swaylock-effects swayidle awww \
+    niri xwayland-satellite waybar rofi dunst swaylock-effects swayidle awww \
     kitty neovim yazi ffmpeg 7zip jq poppler fd ripgrep fzf zoxide imagemagick \
     python-nbformat jupyter-notebook \
     fastfetch btop playerctl brightnessctl grim slurp cliphist wl-clipboard \
-    xdg-desktop-portal-gnome wiremix bluetui libnotify terminus-font-ttf ttf-nerd-fonts-symbols \
+    xdg-desktop-portal-gnome wiremix bluetui libnotify ttf-nerd-fonts-symbols \
     python-gobject
+  if ! fc-list | grep -qi "Terminus (TTF)"; then
+    if command -v paru >/dev/null; then
+      paru -S --needed terminus-font-ttf
+    elif command -v yay >/dev/null; then
+      yay -S --needed terminus-font-ttf
+    else
+      echo "   подсказка: поставьте шрифт Terminus (TTF) из AUR: terminus-font-ttf"
+    fi
+  fi
 fi
 
 BK="$HOME/.cache/retro-niri-backup-$(date +%F-%H%M%S)"
 mkdir -p "$BK"
 echo "==> Резервная копия текущих конфигов: $BK"
-for d in niri waybar wofi dunst swaylock kitty fastfetch yazi nvim gtk-3.0 gtk-4.0 wireplumber wiremix bluetui; do
+for d in niri waybar rofi dunst swaylock kitty fastfetch yazi nvim gtk-3.0 gtk-4.0 wireplumber wiremix bluetui; do
   [ -e "$HOME/.config/$d" ] && cp -a "$HOME/.config/$d" "$BK/" || true
 done
 
 echo "==> Обои Retro Minimal Dark"
 mkdir -p "$HOME/.local/share/wallpapers/retro-niri"
 cp -a "$R/wallpapers/." "$HOME/.local/share/wallpapers/retro-niri/"
-echo "$HOME/.local/share/wallpapers/retro-niri/01-dither-city-dark.png" > "$HOME/.config/retro-wallpaper"
+echo "$HOME/.local/share/wallpapers/retro-niri/01-dither-city-dark.png" >"$HOME/.config/retro-wallpaper"
 
-echo "==> Конфиги niri, waybar, dunst, wofi, swaylock, fastfetch, yazi, gtk, wireplumber, wiremix, bluetui"
-for d in niri waybar wofi dunst swaylock fastfetch yazi gtk-3.0 gtk-4.0 wireplumber wiremix bluetui; do
+echo "==> Конфиги niri, waybar, dunst, rofi, swaylock, fastfetch, yazi, gtk, wireplumber, wiremix, bluetui"
+for d in niri waybar rofi dunst swaylock fastfetch yazi gtk-3.0 gtk-4.0 wireplumber wiremix bluetui; do
   mkdir -p "$HOME/.config/$d"
-  cp -a "$R/config/$d/." "$HOME/.config/$d/"
+  cp -a --remove-destination "$R/config/$d/." "$HOME/.config/$d/"
 done
 # Удаляем оставшиеся от старой темы (Breeze/StrawberryNight/Catppuccin) файлы, перебивающие gtk.css
 rm -rf "$HOME/.config/gtk-3.0/colors.css" "$HOME/.config/gtk-3.0/window_decorations.css" "$HOME/.config/gtk-3.0/assets"
 rm -rf "$HOME/.config/gtk-4.0/colors.css" "$HOME/.config/gtk-4.0/gtk-dark.css" "$HOME/.config/gtk-4.0/window_decorations.css" \
-       "$HOME/.config/gtk-4.0/maximized.css" "$HOME/.config/gtk-4.0/tiled.css" "$HOME/.config/gtk-4.0/assets"
+  "$HOME/.config/gtk-4.0/maximized.css" "$HOME/.config/gtk-4.0/tiled.css" "$HOME/.config/gtk-4.0/assets"
+rm -f "$HOME/.cache/rofi-drun-desktop.cache"
 sed -i "s#@HOME@#$HOME#g" "$HOME/.config/swaylock/config"
 
 echo "==> Neovim (LazyVim в стиле Retro Minimal Dark)"
@@ -85,7 +98,7 @@ mkdir -p "$HOME/.config/kitty"
 cp "$R/config/kitty/kitty-retro.conf" "$HOME/.config/kitty/kitty-retro.conf"
 touch "$HOME/.config/kitty/kitty.conf"
 sed -i '/^include kitty-pinky\.conf$/d' "$HOME/.config/kitty/kitty.conf"
-grep -q '^include kitty-retro\.conf$' "$HOME/.config/kitty/kitty.conf" || printf '\ninclude kitty-retro.conf\n' >> "$HOME/.config/kitty/kitty.conf"
+grep -q '^include kitty-retro\.conf$' "$HOME/.config/kitty/kitty.conf" || printf '\ninclude kitty-retro.conf\n' >>"$HOME/.config/kitty/kitty.conf"
 
 echo "==> Скрипты ~/.local/bin/retro-*"
 mkdir -p "$HOME/.local/bin"
@@ -97,7 +110,7 @@ mkdir -p "$HOME/.local/share/color-schemes"
 cp "$R/config/color-schemes/RetroMinimalDark.colors" "$HOME/.local/share/color-schemes/"
 command -v plasma-apply-colorscheme >/dev/null && plasma-apply-colorscheme RetroMinimalDark 2>/dev/null || true
 
-echo "==> Иконки Redacted + Tela-circle-dark (для GTK/Qt/wofi)"
+echo "==> Иконки Redacted + Tela-circle-dark (для GTK/Qt/rofi)"
 mkdir -p "$HOME/.local/share/icons"
 if [ ! -d "$HOME/.local/share/icons/Tela-circle-dark" ] && [ ! -d "/usr/share/icons/Tela-circle-dark" ]; then
   echo "   ставлю базовый пак Tela-circle-dark из GitHub..."
@@ -134,8 +147,8 @@ for ff_base in "$HOME/.mozilla/firefox" "$HOME/.config/mozilla/firefox"; do
       case "$line" in //*) continue ;; esac
       key=$(printf '%s' "$line" | sed -n 's/^user_pref("\([^"]*\)".*/\1/p')
       [ -n "$key" ] && sed -i "/user_pref(\"$key\"/d" "$prof/user.js"
-      printf '%s\n' "$line" >> "$prof/user.js"
-    done < "$R/config/firefox/user.js"
+      printf '%s\n' "$line" >>"$prof/user.js"
+    done <"$R/config/firefox/user.js"
     ff_applied=$((ff_applied + 1))
   done
 done
@@ -145,9 +158,9 @@ shopt -u nullglob
 echo "==> Файловый менеджер yazi по умолчанию в niri, D-Bus FileManager1 и тёмная схема GTK"
 mkdir -p "$HOME/.local/share/applications" "$HOME/.local/share/dbus-1/services"
 cp "$R/config/applications/yazi-kitty.desktop" "$HOME/.local/share/applications/"
-printf '[Default Applications]\ninode/directory=yazi-kitty.desktop\n' > "$HOME/.config/niri-mimeapps.list"
+printf '[Default Applications]\ninode/directory=yazi-kitty.desktop\n' >"$HOME/.config/niri-mimeapps.list"
 printf '[D-BUS Service]\nName=org.freedesktop.FileManager1\nExec=%s/.local/bin/retro-filemanager1\n' "$HOME" \
-  > "$HOME/.local/share/dbus-1/services/org.freedesktop.FileManager1.service"
+  >"$HOME/.local/share/dbus-1/services/org.freedesktop.FileManager1.service"
 update-desktop-database "$HOME/.local/share/applications" 2>/dev/null || true
 gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark' 2>/dev/null || true
 gsettings set org.gnome.desktop.interface gtk-theme 'Adwaita-dark' 2>/dev/null || true

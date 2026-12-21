@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
 # Super+P / Ctrl+Alt+Del / кнопка [x] в баре: ретро-меню сеанса
-pkill -x wofi && exit 0
 lock="lock      Заблокировать"
 sleep_="suspend   Сон"
 logout="logout    Выйти из niri"
@@ -8,7 +7,8 @@ reboot="reboot    Перезагрузка"
 off="poweroff  Выключить"
 
 choice=$(printf '%s\n' "$lock" "$sleep_" "$logout" "$reboot" "$off" | \
-  wofi --dmenu --insensitive --hide-search --prompt "<- session" --width 340 --height 210 --cache-file /dev/null) || exit 0
+  rofi -dmenu -i -p "<- session " \
+    -theme-str 'window { width: 340px; } listview { lines: 5; } element-icon { enabled: false; }') || exit 0
 
 case "$choice" in
   "$lock")   ~/.local/bin/retro-lock ;;
