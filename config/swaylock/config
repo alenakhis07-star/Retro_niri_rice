@@ -13,6 +13,11 @@ indicator-radius=110
 indicator-thickness=4
 ignore-empty-password
 show-failed-attempts
+show-keyboard-layout
+indicator-caps-lock
+ring-caps-lock-color=d4a24c
+caps-lock-key-hl-color=d4a24c
+layout-border-color=3e414a
 inside-color=111214ee
 inside-clear-color=111214ee
 inside-ver-color=1a1c20ee

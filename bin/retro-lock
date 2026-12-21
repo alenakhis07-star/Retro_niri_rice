@@ -1,7 +1,26 @@
 #!/usr/bin/env bash
-# Блокировка экрана: сначала раскладка -> английская (us, первая в списке), чтобы пароль всегда вводился латиницей.
+# Блокировка экрана: гарантированно переключает раскладку на английскую (us, индекс 0)
+# и ждёт подтверждения от niri, чтобы на экране блокировки ввод всегда был только на EN.
 exec 9>"${XDG_RUNTIME_DIR:-/tmp}/retro-lock.lock"
 flock -n 9 || exit 0
 pgrep -x swaylock >/dev/null && exit 0
-niri msg action switch-layout 0 2>/dev/null || true
+
+# На случай вызова из swayidle / systemd, где NIRI_SOCKET может быть не в окружении
+if [ -z "${NIRI_SOCKET:-}" ]; then
+  for s in "${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"/niri.*.sock; do
+    [ -S "$s" ] && export NIRI_SOCKET="$s" && break
+  done
+fi
+
+if [ -n "${NIRI_SOCKET:-}" ]; then
+  niri msg action switch-layout 0 2>/dev/null || true
+  # Ждём до 0.5 сек, пока niri подтвердит раскладку 0 (us), до захвата клавиатуры swaylock
+  for _ in 1 2 3 4 5 6 7 8 9 10; do
+    if niri msg -j keyboard-layouts 2>/dev/null | grep -q '"current_idx":0'; then
+      break
+    fi
+    sleep 0.05
+  done
+fi
+
 exec swaylock -f "$@"
