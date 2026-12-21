@@ -8,7 +8,12 @@ local function run_file()
   local out = vim.fn.expand("%:p:r")
   local ft = vim.bo.filetype
   local cmd
-  if ft == "python" then
+  if vim.b.is_ipynb then
+    -- для .ipynb запускаем весь буфер как Python-скрипт (включая графики matplotlib)
+    local tmp = vim.fn.tempname() .. ".py"
+    vim.fn.writefile(vim.api.nvim_buf_get_lines(0, 0, -1, false), tmp)
+    cmd = { "python3", tmp }
+  elseif ft == "python" then
     cmd = { "python3", file }
   elseif ft == "c" then
     cmd = { "sh", "-c", ("gcc -Wall -g -o %q %q && %q"):format(out, file, out) }

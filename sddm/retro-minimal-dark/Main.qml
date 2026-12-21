@@ -90,8 +90,8 @@ Rectangle {
         anchors.rightMargin: 10
         height: 32
         color: cBg
-        border.width: 1
-        border.color: "#6e7075"
+        border.width: 2
+        border.color: "#8c8a82"
         radius: 0
         clip: true
 
@@ -257,8 +257,8 @@ Rectangle {
         width: 520
         height: 214
         color: cBg
-        border.width: 1
-        border.color: cBorder
+        border.width: 2
+        border.color: "#b5b2a6"
         radius: 0
 
         // Заголовок окна (строгий ретро-тайтлбар)

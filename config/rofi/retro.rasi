@@ -14,8 +14,8 @@
 window {
     width: 540px;
     background-color: @bg;
-    border: 1px;
-    border-color: #8c8a82;
+    border: 2px;
+    border-color: #b5b2a6;
     border-radius: 0px;
     padding: 0px;
 }

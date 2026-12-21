@@ -43,6 +43,7 @@ if [ "${1:-}" = "--packages" ]; then
   sudo pacman -S --needed \
     niri xwayland-satellite waybar rofi dunst swaylock-effects swayidle awww \
     kitty neovim yazi ffmpeg 7zip jq poppler fd ripgrep fzf zoxide imagemagick \
+    python-nbformat jupyter-notebook \
     fastfetch btop playerctl brightnessctl grim slurp cliphist wl-clipboard \
     xdg-desktop-portal-gnome pavucontrol libnotify terminus-font-ttf ttf-nerd-fonts-symbols \
     python-gobject

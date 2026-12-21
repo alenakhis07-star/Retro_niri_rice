@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Громкость / микрофон / яркость с прямоугольной ретро-полоской dunst
+# Громкость / микрофон / яркость с прямоугольной ретро-полоской dunst (только бесцветные символы)
 osd() {
-  notify-send -a retro-osd -i "$1" -h "int:value:$2" -h string:x-dunst-stack-tag:retro-osd "$3" "$2%"
+  notify-send -a retro-osd -h "int:value:$1" -h string:x-dunst-stack-tag:retro-osd "$2" "$1%"
 }
 
 case "${1:-}" in
@@ -11,9 +11,9 @@ case "${1:-}" in
   mic-mute)
     wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle
     if wpctl get-volume @DEFAULT_AUDIO_SOURCE@ | grep -q MUTED; then
-      notify-send -a retro-osd -i microphone-sensitivity-muted -h string:x-dunst-stack-tag:retro-osd "Микрофон" "выключен"
+      notify-send -a retro-osd -h string:x-dunst-stack-tag:retro-osd "○ Микрофон" "выключен"
     else
-      notify-send -a retro-osd -i microphone-sensitivity-high -h string:x-dunst-stack-tag:retro-osd "Микрофон" "включён"
+      notify-send -a retro-osd -h string:x-dunst-stack-tag:retro-osd "● Микрофон" "включён"
     fi
     exit 0
     ;;
@@ -26,13 +26,13 @@ case "${1:-}" in
     v=$(wpctl get-volume @DEFAULT_AUDIO_SINK@)
     p=$(awk '{print int($2*100)}' <<<"$v")
     if grep -q MUTED <<<"$v"; then
-      osd audio-volume-muted 0 "Звук выкл"
+      osd 0 "× Звук выкл"
     else
-      osd audio-volume-high "$p" "Громкость"
+      osd "$p" "♪ Громкость"
     fi
     ;;
   br-*)
     p=$(( $(brightnessctl get) * 100 / $(brightnessctl max) ))
-    osd display-brightness "$p" "Яркость"
+    osd "$p" "☼ Яркость"
     ;;
 esac

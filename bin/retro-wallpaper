@@ -17,4 +17,4 @@ if [ "${XDG_CURRENT_DESKTOP:-}" = "niri" ] || [ -n "${NIRI_SOCKET:-}" ]; then
 else
   plasma-apply-wallpaperimage "$img" >/dev/null 2>&1 || true
 fi
-notify-send -a "wallpaper" -i preferences-desktop-wallpaper "Обои" "$(basename "$img")"
+notify-send -a "wallpaper" "■ Обои" "$(basename "$img")"

@@ -22,13 +22,13 @@
 window#waybar {
     background-color: @bg;
     color: @fg;
-    border: 1px solid #6e7075;
+    border: 2px solid #8c8a82;
 }
 
 tooltip {
     background-color: @bg;
     color: @fg;
-    border: 1px solid #6e7075;
+    border: 2px solid #8c8a82;
 }
 
 tooltip label {
@@ -111,6 +111,7 @@ window#waybar.empty #window {
 #cpu,
 #memory,
 #temperature,
+#backlight,
 #pulseaudio,
 #battery,
 #power-profiles-daemon,
@@ -199,12 +200,14 @@ window#waybar.empty #window {
     color: @teal;
 }
 
-/* Индикатор раскладки клавиатуры — чистый выделенный текст без рамки */
+/* Индикатор раскладки клавиатуры — аккуратный выделенный ретро-блок */
 #language {
+    background-color: @bg2;
     color: @hi;
     font-weight: bold;
+    border: 1px solid #9e9b91;
     padding: 0 8px;
-    margin: 4px 0;
+    margin: 5px 6px;
 }
 
 #language:hover {

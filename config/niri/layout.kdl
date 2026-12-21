@@ -40,7 +40,7 @@ layout {
 
     border {
         on
-        width 1
+        width 2
     }
 
     tab-indicator {
@@ -50,12 +50,12 @@ layout {
         position "left"
     }
 
-    // Лёгкая тонкая ретро-тень без размытия
+    // Аккуратная ретро-тень без размытия
     shadow {
         on
         softness 0
         spread 0
-        offset x=2 y=2
+        offset x=3 y=3
     }
 }
 

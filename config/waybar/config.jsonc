@@ -21,6 +21,7 @@
     "cpu",
     "memory",
     "temperature",
+    "backlight",
     "pulseaudio",
     "battery",
     "power-profiles-daemon",
@@ -98,6 +99,16 @@
     "critical-threshold": 90,
     "format": "t {temperatureC}°",
     "interval": 5
+  },
+
+  "backlight": {
+    "device": "intel_backlight",
+    "format": "l {percent}%",
+    "tooltip-format": "Яркость экрана ноутбука: {percent}%\nКолесо — изменить, клик — 35% / 90%",
+    "scroll-step": 5,
+    "on-scroll-up": "~/.local/bin/retro-osd br-up",
+    "on-scroll-down": "~/.local/bin/retro-osd br-down",
+    "on-click": "sh -c 'cur=$(brightnessctl -m | cut -d, -f4 | tr -d %); if [ \"$cur\" -gt 60 ]; then brightnessctl -q set 35%; else brightnessctl -q set 90%; fi'"
   },
 
   "pulseaudio": {
