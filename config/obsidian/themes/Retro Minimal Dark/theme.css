@@ -1,6 +1,6 @@
-/* Retro Minimal Dark — Obsidian UI Theme
- * Только оформление интерфейса (вкладки, панели, меню, модалки, кнопки).
- * Шрифты и стили текста самих конспектов не затрагиваются.
+/* Retro Minimal Dark — Obsidian Theme
+ * Оформление интерфейса и палитра акцентов из Waybar (#5ea8a7, #d4a24c, #7fb883, #c94c5b).
+ * Шрифт текста самих конспектов не затрагивается.
  */
 
 .theme-dark {
@@ -37,17 +37,83 @@
   --background-modifier-error: var(--rmd-red);
   --background-modifier-success: var(--rmd-green);
 
-  /* Текст интерфейса */
+  /* Текст и акценты из палитры Waybar */
   --text-normal: var(--rmd-fg);
   --text-muted: var(--rmd-dim);
   --text-faint: #595c64;
   --text-on-accent: var(--rmd-bg);
   --text-on-accent-inverted: var(--rmd-hi);
-  --text-accent: var(--rmd-hi);
-  --text-accent-hover: var(--rmd-fg);
+  --text-accent: var(--rmd-teal);
+  --text-accent-hover: var(--rmd-hi);
   --text-error: var(--rmd-red);
   --text-warning: var(--rmd-amber);
   --text-success: var(--rmd-green);
+
+  /* Цвета заголовков, ссылок, списков и выделений (палитра Waybar) */
+  --h1-color: var(--rmd-teal);
+  --h2-color: var(--rmd-amber);
+  --h3-color: var(--rmd-green);
+  --h4-color: var(--rmd-red);
+  --h5-color: var(--rmd-hi);
+  --h6-color: var(--rmd-dim);
+  --link-color: var(--rmd-teal);
+  --link-color-hover: var(--rmd-hi);
+  --link-external-color: var(--rmd-amber);
+  --link-external-color-hover: var(--rmd-hi);
+  --link-unresolved-color: var(--rmd-red);
+  --tag-color: var(--rmd-teal);
+  --tag-background: var(--rmd-bg2);
+  --tag-border-color: var(--rmd-teal);
+  --tag-border-width: 1px;
+  --tag-radius: 0px;
+  --bold-color: var(--rmd-amber);
+  --italic-color: var(--rmd-teal);
+  --text-highlight-bg: rgba(212, 162, 76, 0.25);
+  --text-selection: rgba(94, 168, 167, 0.28);
+  --list-marker-color: var(--rmd-teal);
+  --list-marker-color-hover: var(--rmd-amber);
+  --list-marker-color-collapsed: var(--rmd-amber);
+  --indentation-guide-color: var(--rmd-line);
+  --indentation-guide-color-active: var(--rmd-teal);
+  --code-normal: var(--rmd-green);
+  --code-background: var(--rmd-bg2);
+  --code-comment: var(--rmd-dim);
+  --code-keyword: var(--rmd-red);
+  --code-string: var(--rmd-green);
+  --code-function: var(--rmd-teal);
+  --code-value: var(--rmd-amber);
+  --code-tag: var(--rmd-red);
+  --code-property: var(--rmd-teal);
+  --code-operator: var(--rmd-hi);
+  --code-radius: 0px;
+  --blockquote-border-color: var(--rmd-teal);
+  --blockquote-background-color: var(--rmd-bg2);
+  --blockquote-color: var(--rmd-fg);
+  --checklist-done-color: var(--rmd-dim);
+  --checkbox-color: var(--rmd-teal);
+  --checkbox-color-hover: var(--rmd-amber);
+  --checkbox-marker-color: var(--rmd-bg);
+  --checkbox-radius: 0px;
+  --table-border-color: var(--rmd-line);
+  --table-header-background: var(--rmd-bg2);
+  --table-header-color: var(--rmd-teal);
+  --table-row-alt-background: rgba(26, 28, 32, 0.55);
+  --hr-color: var(--rmd-line);
+  --callout-radius: 0px;
+  --callout-border-width: 1px;
+  --callout-border-opacity: 0.9;
+  --callout-default: 94, 168, 167;
+  --callout-info: 94, 168, 167;
+  --callout-tip: 127, 184, 131;
+  --callout-success: 127, 184, 131;
+  --callout-question: 212, 162, 76;
+  --callout-warning: 212, 162, 76;
+  --callout-important: 201, 76, 91;
+  --callout-fail: 201, 76, 91;
+  --callout-error: 201, 76, 91;
+  --callout-bug: 201, 76, 91;
+  --callout-example: 214, 210, 196;
+  --callout-quote: 124, 127, 135;
 
   /* Интерактивные элементы и акценты */
   --interactive-normal: var(--rmd-bg2);
@@ -198,4 +264,61 @@
 .theme-dark ::-webkit-scrollbar-thumb {
   border-radius: 0px;
   border: 2px solid var(--rmd-bg);
+}
+
+/* Чёткие акценты разметки в Reading View и Live Preview */
+.theme-dark strong,
+.theme-dark .cm-strong {
+  color: var(--rmd-amber);
+}
+
+.theme-dark em,
+.theme-dark .cm-em {
+  color: var(--rmd-teal);
+}
+
+.theme-dark del,
+.theme-dark .cm-strikethrough {
+  color: var(--rmd-dim);
+  text-decoration-color: var(--rmd-red);
+}
+
+.theme-dark mark,
+.theme-dark .cm-highlight {
+  background-color: rgba(212, 162, 76, 0.25);
+  color: var(--rmd-hi);
+}
+
+.theme-dark .markdown-rendered blockquote {
+  border-left: 3px solid var(--rmd-teal);
+  background-color: var(--rmd-bg2);
+  padding: 6px 12px;
+}
+
+.theme-dark .markdown-rendered pre {
+  border: 1px solid var(--rmd-line);
+  border-radius: 0px;
+}
+
+.theme-dark .markdown-rendered code {
+  border-radius: 0px;
+}
+
+.theme-dark .cm-formatting-list,
+.theme-dark .markdown-rendered li::marker {
+  color: var(--rmd-teal);
+}
+
+.theme-dark .cm-formatting-list-ol,
+.theme-dark .markdown-rendered ol > li::marker {
+  color: var(--rmd-amber);
+}
+
+.theme-dark .markdown-rendered hr {
+  border-color: var(--rmd-line);
+}
+
+.theme-dark .markdown-rendered th {
+  color: var(--rmd-teal);
+  font-weight: 700;
 }
