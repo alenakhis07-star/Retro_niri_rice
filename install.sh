@@ -97,11 +97,27 @@ mkdir -p "$HOME/.local/share/color-schemes"
 cp "$R/config/color-schemes/RetroMinimalDark.colors" "$HOME/.local/share/color-schemes/"
 command -v plasma-apply-colorscheme >/dev/null && plasma-apply-colorscheme RetroMinimalDark 2>/dev/null || true
 
-echo "==> Ретро-иконки Retro98 (поверх SE98C)"
+echo "==> Ретро-иконки Retro98 (для rofi) и Redacted + Tela-circle-dark (для GTK/Qt)"
 mkdir -p "$HOME/.local/share/icons"
 rm -rf "$HOME/.local/share/icons/Retro98"
 cp -a "$R/icons/Retro98" "$HOME/.local/share/icons/Retro98"
 gtk-update-icon-cache -f "$HOME/.local/share/icons/Retro98" 2>/dev/null || true
+if [ ! -d "$HOME/.local/share/icons/Tela-circle-dark" ] && [ ! -d "/usr/share/icons/Tela-circle-dark" ]; then
+  echo "   ставлю базовый пак Tela-circle-dark из GitHub..."
+  TELA_TMP="$(mktemp -d)"
+  if git clone --depth 1 https://github.com/vinceliuice/Tela-circle-icon-theme.git "$TELA_TMP"; then
+    bash "$TELA_TMP/install.sh" -d "$HOME/.local/share/icons" -c standard
+  else
+    echo "   не удалось склонировать Tela-circle-icon-theme (проверьте интернет)"
+  fi
+  rm -rf "$TELA_TMP"
+fi
+rm -rf "$HOME/.local/share/icons/Redacted"
+tar -xzf "$R/icons/redacted-icons.tar.gz" -C "$HOME/.local/share/icons/"
+gtk-update-icon-cache -f "$HOME/.local/share/icons/Tela-circle-dark" 2>/dev/null || true
+gtk-update-icon-cache -f "$HOME/.local/share/icons/Redacted" 2>/dev/null || true
+command -v kwriteconfig6 >/dev/null && kwriteconfig6 --file kdeglobals --group Icons --key Theme Redacted || true
+command -v kbuildsycoca6 >/dev/null && kbuildsycoca6 --noincremental >/dev/null 2>&1 || true
 
 echo "==> Тема Firefox (userChrome.css + userContent.css)"
 shopt -s nullglob
@@ -138,7 +154,7 @@ printf '[D-BUS Service]\nName=org.freedesktop.FileManager1\nExec=%s/.local/bin/r
 update-desktop-database "$HOME/.local/share/applications" 2>/dev/null || true
 gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark' 2>/dev/null || true
 gsettings set org.gnome.desktop.interface gtk-theme 'Adwaita-dark' 2>/dev/null || true
-gsettings set org.gnome.desktop.interface icon-theme 'Retro98' 2>/dev/null || true
+gsettings set org.gnome.desktop.interface icon-theme 'Redacted' 2>/dev/null || true
 gsettings set org.gnome.desktop.interface font-name 'Terminus (TTF) 12' 2>/dev/null || true
 gsettings set org.gnome.desktop.interface cursor-theme 'Bibata-Original-Classic' 2>/dev/null || true
 

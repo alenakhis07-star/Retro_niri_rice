@@ -11,10 +11,11 @@ configuration {
     /* Сортировка по частоте использования (history/frecency) и на пустом вводе, и при поиске */
     disable-history: false;
     max-history-size: 50;
-    sort: false;
+    sort: true;
+    sorting-method: "fzf";
     matching: "fuzzy";
     drun-match-fields: "name,generic,exec,keywords";
-    drun-use-desktop-cache: true;
+    drun-use-desktop-cache: false;
     drun-reload-desktop-cache: false;
 }
 @theme "retro"
