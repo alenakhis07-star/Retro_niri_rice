@@ -1,0 +1,201 @@
+/* Retro Minimal Dark — Obsidian UI Theme
+ * Только оформление интерфейса (вкладки, панели, меню, модалки, кнопки).
+ * Шрифты и стили текста самих конспектов не затрагиваются.
+ */
+
+.theme-dark {
+  /* Палитра Retro Minimal Dark */
+  --rmd-bg: #111214;
+  --rmd-bg2: #1a1c20;
+  --rmd-bg3: #25282e;
+  --rmd-fg: #dcd8cc;
+  --rmd-hi: #d6d2c4;
+  --rmd-dim: #7c7f87;
+  --rmd-line: #3e414a;
+  --rmd-border: #8c8a82;
+  --rmd-border-hi: #b5b2a6;
+  --rmd-red: #c94c5b;
+  --rmd-amber: #d4a24c;
+  --rmd-green: #7fb883;
+  --rmd-teal: #5ea8a7;
+
+  /* Шрифт только для интерфейса */
+  --font-interface-theme: "Terminus (TTF)", "JetBrainsMono Nerd Font Mono", monospace;
+  --font-interface: var(--font-interface-theme);
+
+  /* Базовые поверхности */
+  --background-primary: var(--rmd-bg);
+  --background-primary-alt: var(--rmd-bg2);
+  --background-secondary: var(--rmd-bg);
+  --background-secondary-alt: var(--rmd-bg2);
+  --background-modifier-hover: var(--rmd-bg3);
+  --background-modifier-active-hover: var(--rmd-bg3);
+  --background-modifier-border: var(--rmd-line);
+  --background-modifier-border-hover: var(--rmd-border);
+  --background-modifier-border-focus: var(--rmd-border-hi);
+  --background-modifier-form-field: var(--rmd-bg2);
+  --background-modifier-error: var(--rmd-red);
+  --background-modifier-success: var(--rmd-green);
+
+  /* Текст интерфейса */
+  --text-normal: var(--rmd-fg);
+  --text-muted: var(--rmd-dim);
+  --text-faint: #595c64;
+  --text-on-accent: var(--rmd-bg);
+  --text-on-accent-inverted: var(--rmd-hi);
+  --text-accent: var(--rmd-hi);
+  --text-accent-hover: var(--rmd-fg);
+  --text-error: var(--rmd-red);
+  --text-warning: var(--rmd-amber);
+  --text-success: var(--rmd-green);
+
+  /* Интерактивные элементы и акценты */
+  --interactive-normal: var(--rmd-bg2);
+  --interactive-hover: var(--rmd-bg3);
+  --interactive-accent: var(--rmd-hi);
+  --interactive-accent-hover: var(--rmd-fg);
+  --accent-h: 47;
+  --accent-s: 19%;
+  --accent-l: 80%;
+
+  /* Острые углы 0px и отсутствие теней/размытия */
+  --radius-s: 0px;
+  --radius-m: 0px;
+  --radius-l: 0px;
+  --radius-xl: 0px;
+  --tab-radius: 0px;
+  --tab-radius-active: 0px;
+  --tab-curve: 0px;
+  --input-radius: 0px;
+  --button-radius: 0px;
+  --modal-radius: 0px;
+  --menu-radius: 0px;
+  --prompt-border-color: var(--rmd-border-hi);
+  --prompt-border-width: 2px;
+  --modal-border-color: var(--rmd-border-hi);
+  --modal-border-width: 2px;
+  --shadow-s: none;
+  --shadow-l: none;
+  --input-shadow: none;
+  --input-shadow-hover: none;
+
+  /* Хром, лента, заголовки и вкладки */
+  --ribbon-background: var(--rmd-bg);
+  --ribbon-background-collapsed: var(--rmd-bg);
+  --titlebar-background: var(--rmd-bg);
+  --titlebar-background-focused: var(--rmd-bg);
+  --titlebar-border-color: var(--rmd-line);
+  --titlebar-border-width: 1px;
+  --tab-container-background: var(--rmd-bg);
+  --tab-background-active: var(--rmd-hi);
+  --tab-text-color: var(--rmd-dim);
+  --tab-text-color-focused: var(--rmd-fg);
+  --tab-text-color-focused-active: var(--rmd-bg);
+  --tab-text-color-focused-active-current: var(--rmd-bg);
+  --tab-divider-color: var(--rmd-line);
+  --tab-outline-color: var(--rmd-line);
+  --tab-outline-width: 1px;
+  --divider-color: var(--rmd-line);
+  --divider-color-hover: var(--rmd-border-hi);
+  --divider-width: 1px;
+
+  /* Навигация и списки в сайдбаре */
+  --nav-item-color: var(--rmd-fg);
+  --nav-item-color-hover: var(--rmd-fg);
+  --nav-item-color-active: var(--rmd-bg);
+  --nav-item-background-hover: var(--rmd-bg3);
+  --nav-item-background-active: var(--rmd-hi);
+  --nav-item-background-selected: var(--rmd-bg3);
+
+  /* Статус-бар */
+  --status-bar-background: var(--rmd-bg);
+  --status-bar-border-color: var(--rmd-line);
+  --status-bar-border-width: 1px;
+  --status-bar-text-color: var(--rmd-dim);
+  --status-bar-radius: 0px;
+
+  /* Скроллбары */
+  --scrollbar-bg: var(--rmd-bg);
+  --scrollbar-thumb-bg: var(--rmd-line);
+  --scrollbar-active-thumb-bg: var(--rmd-border);
+}
+
+/* Активная вкладка — инверсия как в Waybar и Firefox */
+.theme-dark .workspace-tab-header.is-active {
+  background-color: var(--rmd-hi);
+  color: var(--rmd-bg);
+  font-weight: 700;
+}
+
+.theme-dark .workspace-tab-header.is-active .workspace-tab-header-inner-title,
+.theme-dark .workspace-tab-header.is-active .workspace-tab-header-inner-icon,
+.theme-dark .workspace-tab-header.is-active .workspace-tab-header-inner-close-button {
+  color: var(--rmd-bg);
+}
+
+.theme-dark .workspace-tab-header.is-active::before,
+.theme-dark .workspace-tab-header.is-active::after {
+  box-shadow: none;
+}
+
+/* Рамки модальных окон, палитры команд, меню и уведомлений */
+.theme-dark .modal,
+.theme-dark .prompt,
+.theme-dark .menu,
+.theme-dark .popover,
+.theme-dark .notice {
+  background-color: var(--rmd-bg);
+  border: 2px solid var(--rmd-border-hi);
+  border-radius: 0px;
+  box-shadow: none;
+}
+
+.theme-dark .suggestion-item.is-selected,
+.theme-dark .menu-item.selected:not(.is-disabled):not(.is-label) {
+  background-color: var(--rmd-hi);
+  color: var(--rmd-bg);
+  border-radius: 0px;
+}
+
+.theme-dark .suggestion-item.is-selected .suggestion-note,
+.theme-dark .suggestion-item.is-selected .suggestion-hotkey,
+.theme-dark .suggestion-item.is-selected .suggestion-icon {
+  color: var(--rmd-bg);
+}
+
+/* Кнопки, поля ввода и чекбоксы настроек интерфейса */
+.theme-dark button:not(.clickable-icon),
+.theme-dark input[type="text"],
+.theme-dark input[type="search"],
+.theme-dark select.dropdown {
+  border-radius: 0px;
+  box-shadow: none;
+}
+
+.theme-dark button.mod-cta {
+  background-color: var(--rmd-hi);
+  color: var(--rmd-bg);
+  font-weight: 700;
+}
+
+.theme-dark button.mod-warning {
+  background-color: var(--rmd-red);
+  color: var(--rmd-bg);
+}
+
+/* Заголовок окна и верхняя панель заметки (только интерфейс) */
+.theme-dark .view-header {
+  background-color: var(--rmd-bg);
+  border-bottom: 1px solid var(--rmd-line);
+}
+
+/* Тонкие прямоугольные скроллбары */
+.theme-dark ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.theme-dark ::-webkit-scrollbar-thumb {
+  border-radius: 0px;
+  border: 2px solid var(--rmd-bg);
+}
