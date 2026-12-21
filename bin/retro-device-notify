@@ -1,0 +1,83 @@
+#!/usr/bin/env bash
+# Фоновые уведомления при подключении/отключении USB-устройств и флешек (udevadm + notify-send)
+set -u
+
+# Не запускаем второй экземпляр
+pgrep -f "$0" | grep -v "^$$\$" >/dev/null 2>&1 && exit 0
+
+clean_name() {
+  printf '%s' "$1" | tr '_' ' ' | sed -E 's/[[:space:]]+/ /g; s/^ | $//g'
+}
+
+handle_event() {
+  [ -z "${ACTION:-}" ] && return
+  [ "$ACTION" != "add" ] && [ "$ACTION" != "remove" ] && return
+
+  if [ "${SUBSYSTEM:-}" = "usb" ] && [ "${DEVTYPE:-}" = "usb_device" ]; then
+    local vendor="${ID_VENDOR_FROM_DATABASE:-${ID_VENDOR:-}}"
+    local model="${ID_MODEL_FROM_DATABASE:-${ID_MODEL:-}}"
+    local name
+    name="$(clean_name "${vendor} ${model}")"
+    [ -z "$name" ] && name="${DEVNAME:-USB-устройство}"
+    # Пропускаем внутренние USB-хабы
+    case "$name" in
+      *"Root Hub"*|*"root hub"*) return ;;
+    esac
+    if [ "$ACTION" = "add" ]; then
+      notify-send -a "device" -u normal "Устройство подключено" "$name"
+    else
+      notify-send -a "device" -u low "Устройство отключено" "$name"
+    fi
+  elif [ "${SUBSYSTEM:-}" = "block" ]; then
+    # Уведомляем о съёмных носителях (USB-флешки, SD-карты) с файловой системой
+    if [ "${ID_BUS:-}" != "usb" ] && [ "${ID_DRIVE_FLASH_SD:-0}" != "1" ]; then
+      return
+    fi
+    if [ "${DEVTYPE:-}" != "partition" ] && [ "${ID_FS_USAGE:-}" != "filesystem" ]; then
+      return
+    fi
+    local label="${ID_FS_LABEL:-${ID_MODEL:-${DEVNAME:-Накопитель}}}"
+    label="$(clean_name "$label")"
+    if [ "$ACTION" = "add" ]; then
+      local size=""
+      [ -n "${DEVNAME:-}" ] && size="$(lsblk -dn -o SIZE "$DEVNAME" 2>/dev/null | tr -d ' ')"
+      if [ -n "$size" ]; then
+        notify-send -a "storage" -u normal "Накопитель подключён" "${label} (${size})"
+      else
+        notify-send -a "storage" -u normal "Накопитель подключён" "$label"
+      fi
+    else
+      notify-send -a "storage" -u low "Накопитель отключён" "$label"
+    fi
+  fi
+}
+
+reset_vars() {
+  ACTION="" SUBSYSTEM="" DEVTYPE="" DEVNAME=""
+  ID_VENDOR="" ID_VENDOR_FROM_DATABASE=""
+  ID_MODEL="" ID_MODEL_FROM_DATABASE=""
+  ID_BUS="" ID_DRIVE_FLASH_SD="" ID_FS_LABEL="" ID_FS_USAGE=""
+}
+
+reset_vars
+udevadm monitor --udev --property --subsystem-match=usb --subsystem-match=block 2>/dev/null | while IFS= read -r line; do
+  if [ -z "$line" ]; then
+    handle_event
+    reset_vars
+    continue
+  fi
+  case "$line" in
+    ACTION=*)                  ACTION="${line#ACTION=}" ;;
+    SUBSYSTEM=*)               SUBSYSTEM="${line#SUBSYSTEM=}" ;;
+    DEVTYPE=*)                 DEVTYPE="${line#DEVTYPE=}" ;;
+    DEVNAME=*)                 DEVNAME="${line#DEVNAME=}" ;;
+    ID_VENDOR=*)               ID_VENDOR="${line#ID_VENDOR=}" ;;
+    ID_VENDOR_FROM_DATABASE=*) ID_VENDOR_FROM_DATABASE="${line#ID_VENDOR_FROM_DATABASE=}" ;;
+    ID_MODEL=*)                ID_MODEL="${line#ID_MODEL=}" ;;
+    ID_MODEL_FROM_DATABASE=*)  ID_MODEL_FROM_DATABASE="${line#ID_MODEL_FROM_DATABASE=}" ;;
+    ID_BUS=*)                  ID_BUS="${line#ID_BUS=}" ;;
+    ID_DRIVE_FLASH_SD=*)       ID_DRIVE_FLASH_SD="${line#ID_DRIVE_FLASH_SD=}" ;;
+    ID_FS_LABEL=*)             ID_FS_LABEL="${line#ID_FS_LABEL=}" ;;
+    ID_FS_USAGE=*)             ID_FS_USAGE="${line#ID_FS_USAGE=}" ;;
+  esac
+done

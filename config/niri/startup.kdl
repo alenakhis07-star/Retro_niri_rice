@@ -9,7 +9,6 @@ spawn-at-startup "dunst"
 spawn-at-startup "xembedsniproxy"
 spawn-at-startup "/usr/lib/polkit-kde-authentication-agent-1"
 spawn-at-startup "~/.local/bin/retro-idle"
+spawn-at-startup "~/.local/bin/retro-device-notify"
 spawn-at-startup "wl-paste" "--type" "text" "--watch" "cliphist" "store"
 spawn-at-startup "wl-paste" "--type" "image" "--watch" "cliphist" "store"
-// Happ — после бара, чтобы его значок попал в трей
-spawn-sh-at-startup "sleep 4; pgrep -x Happ >/dev/null || /opt/happ/bin/Happ --autostart"

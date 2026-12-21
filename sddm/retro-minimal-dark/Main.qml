@@ -24,32 +24,21 @@ Rectangle {
     readonly property string fontFam: config.Font || "Terminus (TTF)"
     readonly property int fontSz:     parseInt(config.FontSize) || 15
 
-    property int sessionIndex: sessionModel.lastIndex >= 0 ? sessionModel.lastIndex : 0
     property string errorMsg: ""
 
     function currentSessionName() {
-        if (sessionModel.rowCount() === 0) return "niri";
-        var idx = sessionModel.index(sessionIndex, 0);
-        var name = sessionModel.data(idx, Qt.DisplayRole);
-        return name ? String(name) : "niri";
-    }
-
-    function shortSessionName() {
-        var n = currentSessionName();
-        if (n.toLowerCase().indexOf("niri") !== -1) return "niri";
-        if (n.toLowerCase().indexOf("plasma") !== -1) return "plasma";
-        return n.length > 10 ? n.slice(0, 10) : n;
+        return sessionBox.currentText !== "" ? sessionBox.currentText : "default";
     }
 
     function nextSession() {
-        if (sessionModel.rowCount() > 0) {
-            sessionIndex = (sessionIndex + 1) % sessionModel.rowCount();
+        if (sessionBox.count > 0) {
+            sessionBox.currentIndex = (sessionBox.currentIndex + 1) % sessionBox.count;
         }
     }
 
     function doLogin() {
         errorMsg = "";
-        sddm.login(userInput.text, passInput.text, sessionIndex);
+        sddm.login(userInput.text, passInput.text, sessionBox.currentIndex);
     }
 
     Connections {
@@ -275,7 +264,7 @@ Rectangle {
                 anchors.left: parent.left
                 anchors.leftMargin: 10
                 anchors.verticalCenter: parent.verticalCenter
-                text: config.HeaderText || "Welcome to Niri"
+                text: config.HeaderText || "System Login"
                 color: cHi
                 font.family: fontFam
                 font.pixelSize: fontSz
@@ -476,28 +465,82 @@ Rectangle {
                     }
                 }
 
-                // Кнопка выбора сеанса (niri / plasma)
-                MouseArea {
-                    id: sessionBtn
+                // Выбор сеанса (все установленные DE/WM из sessionModel)
+                ComboBox {
+                    id: sessionBox
                     Layout.fillWidth: true
                     Layout.preferredHeight: 30
+                    model: sessionModel
+                    textRole: "name"
+                    currentIndex: sessionModel.lastIndex >= 0 ? sessionModel.lastIndex : 0
                     hoverEnabled: true
-                    cursorShape: Qt.PointingHandCursor
-                    onClicked: nextSession()
 
-                    Rectangle {
-                        anchors.fill: parent
-                        color: sessionBtn.containsMouse ? cBar : cBg2
+                    contentItem: Text {
+                        leftPadding: 6
+                        rightPadding: 18
+                        text: sessionBox.displayText
+                        color: cTeal
+                        font.family: fontFam
+                        font.pixelSize: fontSz - 1
+                        font.bold: true
+                        verticalAlignment: Text.AlignVCenter
+                        elide: Text.ElideRight
+                    }
+
+                    indicator: Text {
+                        anchors.right: parent.right
+                        anchors.rightMargin: 6
+                        anchors.verticalCenter: parent.verticalCenter
+                        text: "v"
+                        color: cDim
+                        font.family: fontFam
+                        font.pixelSize: fontSz - 2
+                    }
+
+                    background: Rectangle {
+                        color: sessionBox.hovered || sessionBox.popup.visible ? cBar : cBg2
                         border.width: 1
-                        border.color: sessionBtn.containsMouse ? cTeal : cLine
+                        border.color: sessionBox.hovered || sessionBox.popup.visible ? cTeal : cLine
                         radius: 0
-                        Text {
-                            anchors.centerIn: parent
-                            text: shortSessionName()
-                            color: cTeal
+                    }
+
+                    delegate: ItemDelegate {
+                        width: sessionBox.popup.width
+                        height: 28
+                        highlighted: sessionBox.highlightedIndex === index
+                        contentItem: Text {
+                            text: model.name
+                            color: highlighted ? cBg : cFg
                             font.family: fontFam
-                            font.pixelSize: fontSz
-                            font.bold: true
+                            font.pixelSize: fontSz - 1
+                            font.bold: highlighted
+                            verticalAlignment: Text.AlignVCenter
+                            elide: Text.ElideRight
+                        }
+                        background: Rectangle {
+                            color: highlighted ? cHi : cBg
+                            radius: 0
+                        }
+                    }
+
+                    popup: Popup {
+                        y: sessionBox.height + 2
+                        width: Math.max(sessionBox.width, 200)
+                        implicitHeight: contentItem.implicitHeight + 4
+                        padding: 2
+
+                        contentItem: ListView {
+                            clip: true
+                            implicitHeight: contentHeight
+                            model: sessionBox.popup.visible ? sessionBox.delegateModel : null
+                            currentIndex: sessionBox.highlightedIndex
+                        }
+
+                        background: Rectangle {
+                            color: cBg
+                            border.width: 2
+                            border.color: "#b5b2a6"
+                            radius: 0
                         }
                     }
                 }

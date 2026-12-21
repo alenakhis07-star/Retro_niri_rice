@@ -58,3 +58,13 @@
     format = "<b>%s</b>  %b"
     timeout = 2
     history_ignore = yes
+
+[ignore_kde_network_ru]
+    appname = "Управление сетью"
+    skip_display = true
+    history_ignore = yes
+
+[ignore_kde_network_en]
+    appname = "Network Management"
+    skip_display = true
+    history_ignore = yes
