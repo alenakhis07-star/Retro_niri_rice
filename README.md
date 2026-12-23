@@ -40,6 +40,7 @@
 git clone git@github.com:alenakhis07-star/Retro_niri_rice.git
 cd Retro_niri_rice
 ./install.sh                 # пользовательские конфиги (niri, nvim, yazi, скрипты, обои — без sudo)
+./install.sh --macos         # терминальная сборка для macOS (fish, kitty, nvim, yazi, fastfetch + brew)
 ./install.sh --packages      # поставить недостающие пакеты (включая yazi) через pacman
 ./install.sh --sddm          # установить тему экрана входа SDDM (нужен sudo)
 ./install.sh --battery-limit # ограничить заряд батареи ноутбука до 40% (нужен sudo)

@@ -12,3 +12,5 @@ spawn-at-startup "~/.local/bin/retro-idle"
 spawn-at-startup "~/.local/bin/retro-device-notify"
 spawn-at-startup "wl-paste" "--type" "text" "--watch" "cliphist" "store"
 spawn-at-startup "wl-paste" "--type" "image" "--watch" "cliphist" "store"
+// AmneziaVPN — после waybar, чтобы сразу свернулся в трей без чёрного окна Qt/Wayland
+spawn-sh-at-startup "sleep 4; if ! pgrep -x AmneziaVPN >/dev/null && [ -x /opt/AmneziaVPN/bin/AmneziaVPN ]; then QT_QPA_PLATFORM=xcb /opt/AmneziaVPN/bin/AmneziaVPN --autostart; fi"

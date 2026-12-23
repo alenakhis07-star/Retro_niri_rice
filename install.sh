@@ -1,12 +1,58 @@
 #!/usr/bin/env bash
-# Retro Minimal Dark — установщик оформления для niri, nvim, yazi и SDDM.
-#   ./install.sh                 — установить пользовательские конфиги, nvim, yazi, скрипты и обои (без sudo)
+# Retro Minimal Dark — установщик оформления для niri, nvim, yazi, SDDM и macOS (терминал).
+#   ./install.sh                 — установить пользовательские конфиги, nvim, yazi, скрипты и обои (без sudo; на macOS автозапуск --macos)
+#   ./install.sh --macos         — установить терминальную сборку на macOS: fish, kitty, nvim, yazi, fastfetch (+ пакеты через brew)
 #   ./install.sh --packages      — дополнительно поставить недостающие пакеты (включая yazi) через pacman (нужен sudo)
 #   ./install.sh --sddm          — установить ретро-тему экрана входа SDDM (нужен sudo)
 #   ./install.sh --battery-limit — ограничить заряд батареи ноутбука до 40% (нужен sudo)
 set -euo pipefail
 R="$(cd "$(dirname "$0")" && pwd)"
 chmod +x "$R"/bin/* "$R"/scripts/*
+
+if [ "${1:-}" = "--macos" ] || [ "$(uname -s)" = "Darwin" ]; then
+  echo "==> Retro Minimal Dark — установка терминальной сборки для macOS (fish, kitty, nvim, yazi, fastfetch)"
+  if command -v brew >/dev/null 2>&1; then
+    echo "==> Установка пакетов через Homebrew..."
+    brew install fish neovim yazi fastfetch eza bat fd ripgrep fzf zoxide btop jq 7zip poppler ffmpeg imagemagick || true
+    brew install --cask kitty font-jetbrains-mono-nerd-font font-terminus || true
+  else
+    echo "   Homebrew не найден — пропускаю установку пакетов (https://brew.sh)"
+  fi
+
+  BK="$HOME/.cache/retro-macos-backup-$(date +%F-%H%M%S)"
+  mkdir -p "$BK"
+  echo "==> Резервная копия текущих конфигов: $BK"
+  for d in fish kitty nvim yazi fastfetch; do
+    [ -e "$HOME/.config/$d" ] && cp -R "$HOME/.config/$d" "$BK/" || true
+  done
+
+  echo "==> Конфиги fish, fastfetch, yazi"
+  for d in fish fastfetch yazi; do
+    mkdir -p "$HOME/.config/$d"
+    cp -R "$R/config/$d/." "$HOME/.config/$d/"
+  done
+
+  echo "==> Терминал kitty (kitty-retro.conf)"
+  mkdir -p "$HOME/.config/kitty"
+  cp "$R/config/kitty/kitty-retro.conf" "$HOME/.config/kitty/kitty-retro.conf"
+  touch "$HOME/.config/kitty/kitty.conf"
+  grep -q '^include kitty-retro\.conf$' "$HOME/.config/kitty/kitty.conf" || printf '\ninclude kitty-retro.conf\n' >>"$HOME/.config/kitty/kitty.conf"
+
+  echo "==> Neovim (LazyVim в стиле Retro Minimal Dark)"
+  rm -rf "$HOME/.config/nvim"
+  mkdir -p "$HOME/.config/nvim"
+  cp -R "$R/config/nvim/." "$HOME/.config/nvim/"
+
+  echo
+  echo "Готово! Терминальная сборка Retro Minimal Dark для macOS установлена."
+  echo "Резервная копия прошлых настроек: $BK"
+  FISH_BIN="$(command -v fish || true)"
+  if [ -n "$FISH_BIN" ] && [ "${SHELL:-}" != "$FISH_BIN" ]; then
+    echo "Чтобы сделать fish оболочкой по умолчанию, выполните:"
+    echo "  echo '$FISH_BIN' | sudo tee -a /etc/shells && chsh -s '$FISH_BIN'"
+  fi
+  exit 0
+fi
 
 if [ "${1:-}" = "--battery-limit" ]; then
   exec sudo bash "$R/scripts/battery-limit.sh" "${2:-40}"

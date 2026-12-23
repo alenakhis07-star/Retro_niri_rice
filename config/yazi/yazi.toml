@@ -23,7 +23,8 @@ edit = [
   { run = 'nvim %s', block = true, desc = "nvim", for = "unix" },
 ]
 open = [
-  { run = 'xdg-open %s1', desc = "Открыть", for = "unix" },
+  { run = 'xdg-open %s1', desc = "Открыть", for = "linux" },
+  { run = 'open %s1', desc = "Открыть", for = "macos" },
 ]
 play = [
   { run = 'mpv %s', orphan = true, for = "unix" },
