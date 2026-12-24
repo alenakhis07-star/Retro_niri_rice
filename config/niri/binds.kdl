@@ -30,11 +30,11 @@ binds {
     // раскладка клавиатуры
     Mod+Space { switch-layout "next"; }
 
-    // фокус: колонки влево/вправо, окна вверх/вниз (vim-навигация hjkl)
+    // фокус: колонки влево/вправо, рабочие столы вверх/вниз (vim-навигация hjkl)
     Mod+H    { focus-column-left; }
     Mod+L    { focus-column-right; }
-    Mod+K    { focus-window-up; }
-    Mod+J    { focus-window-down; }
+    Mod+K    { focus-workspace-up; }
+    Mod+J    { focus-workspace-down; }
     Mod+Home { focus-column-first; }
     Mod+End  { focus-column-last; }
 
@@ -54,11 +54,11 @@ binds {
     Mod+Shift+K      { focus-monitor-up; }
     Mod+Shift+J      { focus-monitor-down; }
 
-    // рабочие столы: Super+Ctrl+hjkl, колесо, цифры
+    // прошлые окна и фокус внутри колонки вверх/вниз
     Mod+Ctrl+H { focus-window-previous; }
     Mod+Ctrl+L { focus-window-previous; }
-    Mod+Ctrl+J { focus-workspace-down; }
-    Mod+Ctrl+K { focus-workspace-up; }
+    Mod+Ctrl+J { focus-window-down; }
+    Mod+Ctrl+K { focus-window-up; }
     // Super+Tab — на прошлый рабочий стол и обратно; Super+PgUp/PgDn — на прошлое окно и обратно
     Mod+Tab        { focus-workspace-previous; }
     Mod+Page_Down  { focus-window-previous; }
