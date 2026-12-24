@@ -56,10 +56,10 @@ cd Retro_niri_rice
 | `Super+V` / `Super+Shift+V` | история буфера обмена / очистить буфер |
 | `Super+Space` | смена раскладки `EN` / `RU` |
 | `Super+W` | переключить ретро-обои |
-| `Super+L` / `Super+P` / `Ctrl+Alt+Del` | блокировка / меню сеанса |
+| `Ctrl+Alt+L` / `Super+P` / `Ctrl+Alt+Del` | блокировка / меню сеанса |
 | `Super+Q` / `F` / `M` / `C` / `T` | закрыть / fullscreen / maximize / центр / плавающее |
 | `Super+O` / `Alt+Tab` | обзор / переключение по всем окнам |
-| `Super+←↑↓→` / `Super+Alt+←↑↓→` | фокус / перемещение окон |
+| `Super+H/J/K/L` / `Super+Alt+H/J/K/L` | фокус / перемещение окон (vim-стиль) |
 | `Super+1…0` / `Super+Shift+1…0` | рабочие столы / перенос окна |
 | `Print` / `Ctrl+Print` / `Alt+Print` / `Super+Shift+S` | скриншоты области / экрана / окна |
 | `Super+Shift+/` | подсказка всех сочетаний |
