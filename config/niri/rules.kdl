@@ -58,6 +58,13 @@ window-rule {
     default-floating-position x=12 y=12 relative-to="bottom-right"
 }
 
+// Игры из Steam (Proton и gamescope) — сразу в полноэкранном режиме
+window-rule {
+    match app-id="^steam_app_"
+    match app-id="^gamescope$"
+    open-fullscreen true
+}
+
 // на случай если rofi запускается как XWayland-окно
 window-rule {
     match app-id="^[Rr]ofi$"
